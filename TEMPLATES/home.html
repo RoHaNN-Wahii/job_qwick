@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Job Qwick — Home</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --blue:      #2563eb;
+      --blue-dark: #1d4ed8;
+      --blue-soft: rgba(37,99,235,0.08);
+      --navy:      #0f172a;
+      --muted:     #64748b;
+      --bg:        #f8faff;
+      --white:     #ffffff;
+      --card-bg:   #ffffff;
+      --border:    rgba(0,0,0,0.07);
+      --transition:0.6s cubic-bezier(.4,0,.2,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--navy);
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      transition: background-color var(--transition), color var(--transition);
+    }
+    h1,h2,h3,h4,h5,h6,.navbar-brand { font-family: 'Manrope', sans-serif; }
+
+    /* ── NAVBAR ─────────────────────────────────────── */
+    .navbar {
+      position: sticky; top: 0; z-index: 1050;
+      padding: 0.9rem 0;
+      background: rgba(255,255,255,0.92) !important;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: transform 0.4s cubic-bezier(.4,0,.2,1),
+                  background-color var(--transition), box-shadow 0.3s;
+    }
+    .navbar.hide     { transform: translateY(-100%); }
+    .navbar.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+
+    .navbar-brand {
+      font-size: 1.4rem; font-weight: 800; letter-spacing: -0.5px;
+      color: var(--navy) !important; text-decoration: none;
+      display: flex; align-items: center; gap: 7px;
+    }
+    .brand-dot { width:8px; height:8px; background:var(--blue); border-radius:50%; display:inline-block; }
+
+    .nav-link {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600; font-size: 14.5px;
+      padding: 0.45rem 0.85rem !important;
+      border-radius: 8px; color: var(--navy) !important;
+      transition: color 0.2s, background-color 0.2s;
+    }
+    .nav-link:hover { color: var(--blue) !important; background: var(--blue-soft); }
+    .nav-link.active-pg {
+      background: var(--blue) !important; color: #fff !important;
+      border-radius: 50px; padding: 0.4rem 1.1rem !important;
+    }
+    .nav-cta-login {
+      color: var(--blue) !important; border: 1.5px solid var(--blue);
+      border-radius: 50px; padding: 0.35rem 1.1rem !important;
+      font-weight: 600; font-size: 14.5px; transition: all 0.2s;
+    }
+    .nav-cta-login:hover { background: var(--blue) !important; color: #fff !important; }
+    .nav-cta-signup {
+      background: var(--blue) !important; color: #fff !important;
+      border-radius: 50px; padding: 0.4rem 1.1rem !important;
+      font-weight: 700; font-size: 14.5px; transition: all 0.2s;
+    }
+    .nav-cta-signup:hover { background: var(--blue-dark) !important; }
+
+    #modeToggle {
+      border: none; background: var(--blue-soft); color: var(--blue);
+      width: 38px; height: 38px; border-radius: 50%; font-size: 1rem;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+    }
+    #modeToggle:hover { background: var(--blue); color: white; transform: rotate(20deg); }
+
+    /* ── HERO ────────────────────────────────────────── */
+    .hero {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 80px 20px 60px;
+      position: relative; overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% -10%, rgba(37,99,235,0.14) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 90% 80%, rgba(139,92,246,0.08) 0%, transparent 60%),
+        var(--bg);
+    }
+    .blob {
+      position: absolute; border-radius: 50%;
+      filter: blur(60px); opacity: 0.3;
+      animation: float 8s ease-in-out infinite;
+    }
+    .blob-1 { width:450px; height:450px; background:#bfdbfe; top:-100px; left:-150px; animation-delay:0s; }
+    .blob-2 { width:350px; height:350px; background:#ddd6fe; bottom:-80px; right:-80px; animation-delay:3s; }
+    @keyframes float {
+      0%,100% { transform: translateY(0) scale(1); }
+      50%      { transform: translateY(-24px) scale(1.04); }
+    }
+
+    .hero-content { position: relative; z-index: 2; max-width: 700px; width: 100%; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(37,99,235,0.1); color: var(--blue);
+      border: 1px solid rgba(37,99,235,0.2); border-radius: 100px;
+      padding: 6px 16px; font-size: 0.8rem; font-weight: 600;
+      margin-bottom: 24px;
+      animation: fadeUp 0.7s ease both;
+    }
+    .pulse-dot { width:7px; height:7px; background:#22c55e; border-radius:50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.8)} }
+
+    .hero-title {
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      font-weight: 800; line-height: 1.1; letter-spacing: -2px;
+      color: var(--navy); margin-bottom: 16px;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+    .hero-title .highlight {
+      background: linear-gradient(135deg, var(--blue), #7c3aed);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hero-sub {
+      font-size: 1.05rem; color: var(--muted); line-height: 1.75;
+      max-width: 480px; margin: 0 auto 36px;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(20px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    /* ── SEARCH BAR ──────────────────────────────────── */
+    .search-wrap {
+      width: 100%; max-width: 660px; margin: 0 auto 48px;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+    .search-box {
+      display: flex; align-items: center;
+      background: var(--white); border-radius: 100px;
+      border: 2px solid var(--border);
+      box-shadow: 0 8px 32px rgba(37,99,235,0.1);
+      padding: 6px 6px 6px 20px;
+      transition: box-shadow 0.3s, border-color 0.3s, transform 0.3s;
+    }
+    .search-box:focus-within {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(37,99,235,0.12), 0 12px 36px rgba(37,99,235,0.15);
+      transform: translateY(-2px);
+    }
+    .search-icon { color: var(--muted); font-size: 1.1rem; flex-shrink: 0; }
+    .search-input {
+      flex: 1; border: none; background: transparent;
+      padding: 10px 14px; font-size: 0.95rem;
+      color: var(--navy); outline: none;
+      font-family: 'DM Sans', sans-serif; font-weight: 500;
+    }
+    .search-input::placeholder { color: #94a3b8; }
+    .search-btn {
+      background: var(--blue); color: white; border: none;
+      padding: 12px 28px; border-radius: 100px;
+      font-family: 'Manrope', sans-serif; font-weight: 700;
+      font-size: 0.9rem; cursor: pointer; flex-shrink: 0;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .search-btn:hover { background: var(--blue-dark); transform: scale(1.03); }
+
+    /* ── CATEGORIES ──────────────────────────────────── */
+    .categories-wrap { animation: fadeUp 0.8s 0.4s ease both; }
+
+    .cat-label {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--navy); color: white;
+      padding: 7px 20px; border-radius: 100px;
+      font-family: 'Manrope', sans-serif; font-weight: 700;
+      font-size: 0.82rem; letter-spacing: 0.5px;
+      margin-bottom: 20px;
+    }
+
+    .cat-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+      max-width: 520px; margin: 0 auto;
+    }
+    @media (max-width: 480px) { .cat-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .cat-btn {
+      background: var(--card-bg); border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 14px 10px;
+      font-family: 'Manrope', sans-serif; font-weight: 600;
+      font-size: 0.85rem; color: var(--navy);
+      cursor: pointer; transition: all 0.25s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .cat-btn:hover {
+      background: var(--blue); color: white;
+      border-color: var(--blue); transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(37,99,235,0.25);
+    }
+
+    /* ── FOOTER ──────────────────────────────────────── */
+    .site-footer {
+      background: var(--white); border-top: 1px solid var(--border);
+      padding: 60px 0 28px;
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+    .footer-brand { font-family:'Manrope',sans-serif; font-size:1.2rem; font-weight:800; color:var(--navy); letter-spacing:-0.5px; margin-bottom:10px; }
+    .site-footer h6 { font-family:'Manrope',sans-serif; font-weight:700; font-size:0.85rem; color:var(--navy); margin-bottom:16px; }
+    .site-footer ul { list-style:none; padding:0; }
+    .site-footer ul li { margin-bottom:10px; }
+    .site-footer a { color:var(--muted); text-decoration:none; font-size:0.88rem; transition:color 0.2s; }
+    .site-footer a:hover { color:var(--blue); }
+    .social-icons a { font-size:1.3rem; margin-right:14px; color:var(--muted); transition:color 0.2s,transform 0.2s; display:inline-block; }
+    .social-icons a:hover { color:var(--blue); transform:translateY(-3px); }
+    .footer-copy { font-size:0.82rem; color:var(--muted); }
+
+    /* ── DARK MODE ───────────────────────────────────── */
+    body.dark-mode {
+      --bg:        #0b0f1a;
+      --navy:      #f1f5f9;
+      --muted:     #64748b;
+      --card-bg:   #131929;
+      --border:    rgba(255,255,255,0.07);
+      --blue-soft: rgba(37,99,235,0.15);
+      --white:     #0d111e;
+    }
+    body.dark-mode .navbar { background: rgba(11,15,26,0.92) !important; border-bottom-color: rgba(255,255,255,0.06); }
+    body.dark-mode .navbar-brand { color: #f1f5f9 !important; }
+    body.dark-mode .nav-link { color: #f1f5f9 !important; }
+    body.dark-mode .hero-bg {
+      background:
+        radial-gradient(ellipse 80% 60% at 50% -10%, rgba(37,99,235,0.22) 0%, transparent 70%),
+        #0b0f1a;
+    }
+    body.dark-mode .hero-title { color: #f1f5f9; }
+    body.dark-mode .search-box { background: #131929; border-color: rgba(255,255,255,0.08); }
+    body.dark-mode .search-input { color: #f1f5f9; }
+    body.dark-mode .cat-btn { background: #131929; color: #f1f5f9; border-color: rgba(255,255,255,0.08); }
+    body.dark-mode .cat-label { background: #f1f5f9; color: #0f172a; }
+    body.dark-mode .site-footer { background: #0d111e; border-top-color: rgba(255,255,255,0.06); }
+    body.dark-mode .footer-brand, body.dark-mode .site-footer h6 { color: #f1f5f9; }
+    body.dark-mode #modeToggle { background: rgba(37,99,235,0.2); color: #93c5fd; }
+    body.dark-mode .dropdown-menu { background: #131929; border-color: rgba(255,255,255,0.07); }
+    body.dark-mode .dropdown-item { color: #f1f5f9; }
+    body.dark-mode .dropdown-item:hover { background: rgba(255,255,255,0.06); }
+  </style>
+</head>
+<body class="light-mode">
+
+  <!-- ── NAVBAR ───────────────────────────────────── -->
+  <nav class="navbar navbar-expand-lg" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand" href="{% url 'index' %}">
+        Job Qwick <span class="brand-dot"></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center gap-1">
+          <li class="nav-item"><a class="nav-link active-pg" href="{% url 'home' %}">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'comp' %}">Jobs & Companies</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'cv' %}">CV Builder</a></li>
+
+          {% if request.user.is_authenticated %}
+          <li class="nav-item dropdown ms-2">
+            <a class="nav-link dropdown-toggle d-flex align-items-center gap-1" href="#" data-bs-toggle="dropdown">
+              <i class="bi bi-person-circle fs-5"></i>
+              <span class="fw-bold">{{ request.user.first_name|default:request.user.username }}</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+              <li><a class="dropdown-item" href="{% url 'profile' %}"><i class="bi bi-person me-2"></i>My profile</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                <form method="POST" action="{% url 'logout' %}" style="margin:0;">
+                  {% csrf_token %}
+                  <button type="submit" class="dropdown-item text-danger" style="background:none;border:none;width:100%;text-align:left;padding:0.35rem 1rem;">
+                    <i class="bi bi-box-arrow-right me-2"></i>Logout
+                  </button>
+                </form>
+              </li>
+            </ul>
+          </li>
+          {% else %}
+          <li class="d-flex align-items-center gap-2 ms-2">
+            <a class="nav-link nav-cta-login" href="{% url 'login' %}">Login</a>
+            <a class="nav-link nav-cta-signup" href="{% url 'signup' %}">Sign Up</a>
+          </li>
+          {% endif %}
+
+          <li class="nav-item ms-2">
+            <button id="modeToggle" aria-label="Toggle theme"><i class="bi bi-moon-fill"></i></button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── HERO ─────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="pulse-dot"></span>
+        2,400+ Active Jobs in Delhi NCR
+      </div>
+      <h1 class="hero-title">
+        Your <span class="highlight">Dream Job</span><br>Starts Here
+      </h1>
+      <p class="hero-sub">
+        Search thousands of opportunities across top companies. From fresher to C-suite — Job Qwick has it all.
+      </p>
+
+      <!-- Search -->
+      <div class="search-wrap">
+        <div class="search-box">
+          <i class="bi bi-search search-icon"></i>
+          <input type="text" class="search-input" id="searchInput"
+                 placeholder="Search jobs, companies, or keywords...">
+          <button class="search-btn" onclick="window.location.href='{% url 'comp' %}'">
+            Find Jobs
+          </button>
+        </div>
+      </div>
+
+      <!-- Categories -->
+      <div class="categories-wrap">
+        <div class="cat-label"><i class="bi bi-grid-fill"></i> Top Job Categories</div>
+        <div class="cat-grid">
+          <button class="cat-btn" onclick="window.location.href='comp.html'"><i class="bi bi-code-slash me-1"></i>IT / Software</button>
+          <button class="cat-btn" onclick="window.location.href='{% url 'comp' %}'"><i class="bi bi-bank me-1"></i>Finance</button>
+          <button class="cat-btn" onclick="window.location.href='{% url 'comp' %}'"><i class="bi bi-briefcase me-1"></i>Management</button>
+          <button class="cat-btn" onclick="window.location.href='{% url 'comp' %}'"><i class="bi bi-heart-pulse me-1"></i>Healthcare</button>
+          <button class="cat-btn" onclick="window.location.href='{% url 'comp' %}'"><i class="bi bi-palette me-1"></i>Design</button>
+          <button class="cat-btn" onclick="window.location.href='{% url 'comp' %}'"><i class="bi bi-scale me-1"></i>Legal</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-3 mb-4">
+          <div class="footer-brand">Job Qwick ✦</div>
+          <p style="font-size:.85rem;color:var(--muted);line-height:1.7;margin-top:8px;">Your journey to the right job starts here.</p>
+        </div>
+        <div class="col-lg-2 col-md-3 mb-4">
+          <h6>Company</h6>
+          <ul><li><a href="#">About Us</a></li><li><a href="#">Careers</a></li><li><a href="#">Blog</a></li></ul>
+        </div>
+        <div class="col-lg-2 col-md-3 mb-4">
+          <h6>Resources</h6>
+          <ul><li><a href="#">Help Center</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li></ul>
+        </div>
+        <div class="col-lg-2 col-md-3 mb-4">
+          <h6>Connect</h6>
+          <ul><li><a href="#">Contact Us</a></li><li><a href="#">Premium</a></li></ul>
+        </div>
+        <div class="col-lg-3 col-md-3 mb-4">
+          <h6>Follow Us</h6>
+          <div class="social-icons">
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-twitter"></i></a>
+            <a href="#"><i class="bi bi-linkedin"></i></a>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr style="border-color:var(--border);margin:20px 0 16px;">
+      <div class="text-center footer-copy">
+        &copy; 2026 Job Qwick. All Rights Reserved. Made with <i class="bi bi-heart-fill text-danger"></i> in India.
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // ── DARK MODE ──────────────────────────────────
+    const toggleBtn = document.getElementById("modeToggle");
+    const body = document.body;
+    function setTheme(mode, animate) {
+      if (animate) body.style.transition =
+        "background-color 0.6s cubic-bezier(.4,0,.2,1), color 0.6s cubic-bezier(.4,0,.2,1)";
+      if (mode === "dark") {
+        body.classList.add("dark-mode"); body.classList.remove("light-mode");
+        toggleBtn.innerHTML = '<i class="bi bi-sun-fill"></i>';
+        localStorage.setItem("mode", "dark");
+      } else {
+        body.classList.remove("dark-mode"); body.classList.add("light-mode");
+        toggleBtn.innerHTML = '<i class="bi bi-moon-fill"></i>';
+        localStorage.setItem("mode", "light");
+      }
+    }
+    setTheme(localStorage.getItem("mode") === "dark" ? "dark" : "light", false);
+    toggleBtn.addEventListener("click", () =>
+      setTheme(body.classList.contains("dark-mode") ? "light" : "dark", true));
+
+    // ── NAVBAR SCROLL HIDE ─────────────────────────
+    const nav = document.getElementById("mainNav");
+    let lastY = 0;
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      nav.classList.toggle("hide", y > lastY && y > 80);
+      nav.classList.toggle("scrolled", y > 20);
+      lastY = y;
+    }, { passive: true });
+
+    // ── SEARCH ENTER KEY ───────────────────────────
+    document.getElementById("searchInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") window.location.href = "{% url 'comp' %}";
+    });
+  </script>
+</body>
+</html>

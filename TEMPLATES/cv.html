@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Job Qwick — CV Builder</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --blue:      #2563eb;
+      --blue-dark: #1d4ed8;
+      --blue-soft: rgba(37,99,235,0.08);
+      --navy:      #0f172a;
+      --muted:     #64748b;
+      --bg:        #f8faff;
+      --white:     #ffffff;
+      --card-bg:   #ffffff;
+      --border:    rgba(0,0,0,0.07);
+      --input-bg:  #f8faff;
+      --transition:0.6s cubic-bezier(.4,0,.2,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--bg); color: var(--navy);
+      min-height: 100vh; display: flex; flex-direction: column;
+      transition: background-color var(--transition), color var(--transition);
+    }
+    h1,h2,h3,h4,h5,h6,.navbar-brand { font-family: 'Manrope', sans-serif; }
+
+    /* ── NAVBAR ─────────────────────────────────────── */
+    .navbar {
+      position: sticky; top: 0; z-index: 1050; padding: 0.9rem 0;
+      background: rgba(255,255,255,0.92) !important;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: transform 0.4s cubic-bezier(.4,0,.2,1),
+                  background-color var(--transition), box-shadow 0.3s;
+    }
+    .navbar.hide { transform: translateY(-100%); }
+    .navbar.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+    .navbar-brand {
+      font-size: 1.4rem; font-weight: 800; letter-spacing: -0.5px;
+      color: var(--navy) !important; text-decoration: none;
+      display: flex; align-items: center; gap: 7px;
+    }
+    .brand-dot { width:8px; height:8px; background:var(--blue); border-radius:50%; display:inline-block; }
+    .nav-link {
+      font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 14.5px;
+      padding: 0.45rem 0.85rem !important; border-radius: 8px; color: var(--navy) !important;
+      transition: color 0.2s, background-color 0.2s;
+    }
+    .nav-link:hover { color: var(--blue) !important; background: var(--blue-soft); }
+    .nav-link.active-pg {
+      background: var(--blue) !important; color: #fff !important;
+      border-radius: 50px; padding: 0.4rem 1.1rem !important;
+    }
+    .nav-cta-login {
+      color: var(--blue) !important; border: 1.5px solid var(--blue);
+      border-radius: 50px; padding: 0.35rem 1.1rem !important;
+      font-weight: 600; font-size: 14.5px; transition: all 0.2s;
+    }
+    .nav-cta-login:hover { background: var(--blue) !important; color: #fff !important; }
+    .nav-cta-signup {
+      background: var(--blue) !important; color: #fff !important;
+      border-radius: 50px; padding: 0.4rem 1.1rem !important;
+      font-weight: 700; font-size: 14.5px; transition: all 0.2s;
+    }
+    .nav-cta-signup:hover { background: var(--blue-dark) !important; }
+    #modeToggle {
+      border: none; background: var(--blue-soft); color: var(--blue);
+      width: 38px; height: 38px; border-radius: 50%; font-size: 1rem;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+    }
+    #modeToggle:hover { background: var(--blue); color: white; transform: rotate(20deg); }
+
+    /* ── PAGE HEADER ─────────────────────────────────── */
+    .builder-header {
+      background: linear-gradient(135deg, var(--navy) 0%, #1e3a5f 100%);
+      color: white; padding: 48px 0 40px; text-align: center;
+    }
+    .builder-header h1 { font-size: clamp(1.8rem,4vw,2.6rem); font-weight:800; letter-spacing:-1px; margin-bottom:8px; }
+    .builder-header p  { opacity:.8; font-size:.98rem; }
+
+    /* ── MAIN ────────────────────────────────────────── */
+    .builder-main { flex: 1; padding: 40px 0 64px; }
+
+    /* ── BUILDER CARD ────────────────────────────────── */
+    .builder-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 20px; padding: 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 16px rgba(37,99,235,0.05);
+      transition: background-color var(--transition);
+    }
+
+    .section-title {
+      font-size: 1rem; font-weight: 700; color: var(--blue);
+      margin-bottom: 6px; padding-bottom: 10px;
+      border-bottom: 2px solid rgba(37,99,235,0.12);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .section-sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 20px; }
+
+    /* Form */
+    .form-label {
+      font-family: 'Manrope', sans-serif; font-weight: 600;
+      font-size: 0.82rem; color: var(--navy); margin-bottom: 6px;
+    }
+    .form-control, .form-select {
+      background: var(--input-bg); border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 0.65rem 1rem;
+      font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--navy);
+      transition: border-color 0.2s, box-shadow 0.2s, background-color var(--transition);
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+      background: var(--white); outline: none;
+    }
+    .form-control::placeholder { color: #94a3b8; }
+
+    /* Work / Education entry */
+    .work-entry, .education-entry {
+      border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 20px; margin-bottom: 16px;
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    /* Add button */
+    .add-button {
+      width: 100%; padding: 10px;
+      border: 1.5px dashed rgba(37,99,235,0.35); border-radius: 12px;
+      background: transparent; color: var(--blue);
+      font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 0.88rem;
+      cursor: pointer; transition: all 0.2s; margin-top: 4px;
+    }
+    .add-button:hover { background: var(--blue); color: white; border-style: solid; }
+
+    /* Delete button */
+    .btn-delete {
+      background: transparent; border: 1.5px solid #ef4444; color: #ef4444;
+      border-radius: 50px; padding: 5px 14px;
+      font-family: 'Manrope', sans-serif; font-size: 0.78rem; font-weight: 600;
+      cursor: pointer; transition: all 0.2s; margin-top: 8px;
+    }
+    .btn-delete:hover { background: #ef4444; color: white; }
+
+    /* Download button */
+    .btn-download {
+      background: linear-gradient(135deg, var(--blue), #7c3aed);
+      color: white; border: none; border-radius: 50px;
+      padding: 14px 40px; font-family: 'Manrope', sans-serif;
+      font-size: 1rem; font-weight: 700; cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 6px 24px rgba(37,99,235,0.3);
+    }
+    .btn-download:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(37,99,235,0.4); }
+
+    /* ── PREVIEW AREA ────────────────────────────────── */
+    .preview-area {
+      position: sticky; top: 88px;
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 20px; padding: 20px;
+      height: calc(100vh - 120px);
+      box-shadow: 0 2px 16px rgba(37,99,235,0.05);
+      display: flex; flex-direction: column;
+      transition: background-color var(--transition);
+    }
+    .preview-header {
+      font-family: 'Manrope', sans-serif; font-weight: 700;
+      font-size: 0.88rem; color: var(--navy); margin-bottom: 12px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .preview-header .dot { width:8px; height:8px; background:#22c55e; border-radius:50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.8)} }
+
+    #cv-preview-content {
+      flex: 1; background: white; border: 1px solid var(--border);
+      border-radius: 12px; overflow-y: auto; padding: 20px;
+      font-size: 0.82rem; line-height: 1.6;
+    }
+    #cv-preview-content h5 { font-size: 1rem; font-weight: 800; margin-bottom: 2px; }
+    #cv-preview-content h6 { font-size: 0.78rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-top: 16px; margin-bottom: 4px; color: var(--blue); }
+    #cv-preview-content hr { border-color: rgba(37,99,235,0.15); margin: 4px 0 8px; }
+
+    /* ── FOOTER ──────────────────────────────────────── */
+    .site-footer {
+      background: var(--white); border-top: 1px solid var(--border);
+      padding: 60px 0 28px;
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+    .footer-brand { font-family:'Manrope',sans-serif; font-size:1.2rem; font-weight:800; color:var(--navy); letter-spacing:-0.5px; margin-bottom:10px; }
+    .site-footer h6 { font-family:'Manrope',sans-serif; font-weight:700; font-size:0.85rem; color:var(--navy); margin-bottom:16px; }
+    .site-footer ul { list-style:none; padding:0; }
+    .site-footer ul li { margin-bottom:10px; }
+    .site-footer a { color:var(--muted); text-decoration:none; font-size:0.88rem; transition:color 0.2s; }
+    .site-footer a:hover { color:var(--blue); }
+    .social-icons a { font-size:1.3rem; margin-right:14px; color:var(--muted); transition:color 0.2s,transform 0.2s; display:inline-block; }
+    .social-icons a:hover { color:var(--blue); transform:translateY(-3px); }
+    .footer-copy { font-size:0.82rem; color:var(--muted); }
+
+    /* ── DARK MODE ───────────────────────────────────── */
+    body.dark-mode {
+      --bg:        #0b0f1a;
+      --navy:      #f1f5f9;
+      --muted:     #64748b;
+      --card-bg:   #131929;
+      --border:    rgba(255,255,255,0.07);
+      --blue-soft: rgba(37,99,235,0.15);
+      --input-bg:  #1a2236;
+      --white:     #0d111e;
+    }
+    body.dark-mode .navbar { background: rgba(11,15,26,0.92) !important; border-bottom-color: rgba(255,255,255,0.06); }
+    body.dark-mode .navbar-brand, body.dark-mode .nav-link { color: #f1f5f9 !important; }
+    body.dark-mode .form-control, body.dark-mode .form-select { color: #f1f5f9; }
+    body.dark-mode .form-control::placeholder { color: #475569; }
+    body.dark-mode .form-label { color: #f1f5f9; }
+    body.dark-mode .section-title { color: #93c5fd; }
+    body.dark-mode #cv-preview-content { background: #1a2236; border-color: rgba(255,255,255,0.07); color: #f1f5f9; }
+    body.dark-mode #cv-preview-content h6 { color: #93c5fd; }
+    body.dark-mode #cv-preview-content hr { border-color: rgba(255,255,255,0.08); }
+    body.dark-mode .site-footer { background: #0d111e; border-top-color: rgba(255,255,255,0.06); }
+    body.dark-mode .footer-brand, body.dark-mode .site-footer h6 { color: #f1f5f9; }
+    body.dark-mode #modeToggle { background: rgba(37,99,235,0.2); color: #93c5fd; }
+    body.dark-mode .dropdown-menu { background: #131929; border-color: rgba(255,255,255,0.07); }
+    body.dark-mode .dropdown-item { color: #f1f5f9; }
+    body.dark-mode .preview-header { color: #f1f5f9; }
+    body.dark-mode .work-entry, body.dark-mode .education-entry { border-color: rgba(255,255,255,0.07); }
+  </style>
+</head>
+<body class="light-mode">
+
+  <!-- ── NAVBAR ───────────────────────────────────── -->
+  <nav class="navbar navbar-expand-lg" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand" href="{% url 'index' %}">Job Qwick <span class="brand-dot"></span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center gap-1">
+          <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'comp' %}">Jobs & Companies</a></li>
+          <li class="nav-item"><a class="nav-link active-pg" href="{% url 'cv' %}">CV Builder</a></li>
+
+          {% if request.user.is_authenticated %}
+          <li class="nav-item dropdown ms-2">
+            <a class="nav-link dropdown-toggle d-flex align-items-center gap-1" href="#" data-bs-toggle="dropdown">
+              <i class="bi bi-person-circle fs-5"></i>
+              <span class="fw-bold">{{ request.user.first_name|default:request.user.username }}</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+              <li><a class="dropdown-item" href="{% url 'profile' %}"><i class="bi bi-person me-2"></i>My profile</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                <form method="POST" action="{% url 'logout' %}" style="margin:0;">
+                  {% csrf_token %}
+                  <button type="submit" class="dropdown-item text-danger" style="background:none;border:none;width:100%;text-align:left;padding:0.35rem 1rem;">
+                    <i class="bi bi-box-arrow-right me-2"></i>Logout
+                  </button>
+                </form>
+              </li>
+            </ul>
+          </li>
+          {% else %}
+          <li class="d-flex align-items-center gap-2 ms-2">
+            <a class="nav-link nav-cta-login" href="{% url 'login' %}">Login</a>
+            <a class="nav-link nav-cta-signup" href="{% url 'signup' %}">Sign Up</a>
+          </li>
+          {% endif %}
+          <li class="nav-item ms-2">
+            <button id="modeToggle" aria-label="Toggle theme"><i class="bi bi-moon-fill"></i></button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── PAGE HEADER ───────────────────────────────── -->
+  <header class="builder-header">
+    <h1><i class="bi bi-file-earmark-person me-2"></i>Professional CV Builder</h1>
+    <p>Answer a few questions to build a resume that gets you noticed.</p>
+  </header>
+
+  <!-- ── BUILDER ───────────────────────────────────── -->
+  <div class="builder-main">
+    <div class="container">
+      <div class="row g-4">
+
+        <!-- LEFT: Form -->
+        <div class="col-lg-7">
+          <form id="cvForm">
+
+            <!-- 1. Personal Details -->
+            <div class="builder-card">
+              <h3 class="section-title"><i class="bi bi-person-fill"></i> Personal & Contact Details</h3>
+              <p class="section-sub">This is the first thing recruiters see. Keep it professional.</p>
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label class="form-label">Full Name</label>
+                  <input type="text" class="form-control cv-input" id="fullName" placeholder="Your full name" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Target Job Title</label>
+                  <input type="text" class="form-control cv-input" id="jobTitle" placeholder="e.g. Senior Marketing Analyst" required>
+                </div>
+              </div>
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label class="form-label">Email Address</label>
+                  <input type="email" class="form-control cv-input" id="email" placeholder="you@example.com" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Phone Number</label>
+                  <input type="tel" class="form-control cv-input" id="phone" placeholder="+91 98765 43210" required>
+                </div>
+              </div>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">City, State / Country</label>
+                  <input type="text" class="form-control cv-input" id="location" placeholder="New Delhi, India">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">LinkedIn Profile URL</label>
+                  <input type="url" class="form-control cv-input" id="linkedin" placeholder="https://linkedin.com/in/you">
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Summary -->
+            <div class="builder-card">
+              <h3 class="section-title"><i class="bi bi-chat-quote-fill"></i> Professional Summary</h3>
+              <p class="section-sub">A concise pitch tailored to the job you are applying for. (2–4 lines)</p>
+              <textarea class="form-control cv-input" id="summary" rows="4"
+                        placeholder="Highly motivated professional with 3+ years of experience..."></textarea>
+            </div>
+
+            <!-- 3. Work Experience -->
+            <div class="builder-card">
+              <h3 class="section-title"><i class="bi bi-briefcase-fill"></i> Work Experience</h3>
+              <p class="section-sub">Focus on achievements, not just duties.</p>
+              <div id="work-experience-container">
+                <div class="work-entry">
+                  <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                      <label class="form-label">Your Job Title</label>
+                      <input type="text" class="form-control cv-input work-title" data-entry-id="1" placeholder="Sales Associate">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Company & Location</label>
+                      <input type="text" class="form-control cv-input work-company" data-entry-id="1" placeholder="TechCorp, Delhi">
+                    </div>
+                  </div>
+                  <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                      <label class="form-label">Start Date</label>
+                      <input type="month" class="form-control cv-input work-start" data-entry-id="1">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">End Date</label>
+                      <input type="month" class="form-control cv-input work-end" data-entry-id="1">
+                    </div>
+                  </div>
+                  <label class="form-label">Key Achievements</label>
+                  <textarea class="form-control cv-input work-achievements" data-entry-id="1" rows="3"
+                            placeholder="• Managed a client portfolio exceeding ₹1Cr annually.&#10;• Streamlined reporting, saving 10 hours per week."></textarea>
+                </div>
+              </div>
+              <button type="button" class="add-button" id="addWorkExperience">
+                <i class="bi bi-plus-circle-fill me-1"></i> Add Another Work Experience
+              </button>
+            </div>
+
+            <!-- 4. Education -->
+            <div class="builder-card">
+              <h3 class="section-title"><i class="bi bi-mortarboard-fill"></i> Education</h3>
+              <p class="section-sub">List degrees starting with the most recent.</p>
+              <div id="education-container">
+                <div class="education-entry">
+                  <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                      <label class="form-label">Degree / Certificate</label>
+                      <input type="text" class="form-control cv-input edu-degree" data-entry-id="1" placeholder="B.Tech in Computer Science">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">University / Institution</label>
+                      <input type="text" class="form-control cv-input edu-university" data-entry-id="1" placeholder="MDU, Rohtak">
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label">Graduation Year</label>
+                    <input type="text" class="form-control cv-input edu-year" data-entry-id="1" placeholder="2023">
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="add-button" id="addEducationEntry">
+                <i class="bi bi-plus-circle-fill me-1"></i> Add Another Education Entry
+              </button>
+            </div>
+
+            <!-- 5. Skills -->
+            <div class="builder-card">
+              <h3 class="section-title"><i class="bi bi-stars"></i> Key Skills</h3>
+              <p class="section-sub">Separate skills with commas. Group by category for best results.</p>
+              <div class="mb-3">
+                <label class="form-label">Technical Skills</label>
+                <input type="text" class="form-control cv-input" id="technicalSkills"
+                       placeholder="Python, SQL, React, Django, Git">
+              </div>
+              <div>
+                <label class="form-label">Soft Skills</label>
+                <input type="text" class="form-control cv-input" id="softSkills"
+                       placeholder="Leadership, Communication, Problem-Solving">
+              </div>
+            </div>
+
+            <div class="text-center mb-4">
+              <button type="submit" class="btn-download">
+                <i class="bi bi-file-earmark-arrow-down-fill me-2"></i>Generate & Download CV
+              </button>
+            </div>
+
+          </form>
+        </div>
+
+        <!-- RIGHT: Live Preview -->
+        <div class="col-lg-5 d-none d-lg-block">
+          <div class="preview-area">
+            <div class="preview-header">
+              <span class="dot"></span> Live Preview
+            </div>
+            <div id="cv-preview-content">
+              <h5 id="previewName">Your Full Name</h5>
+              <p id="previewTitle" class="small" style="color:var(--muted);margin-bottom:16px;">Target Job Title</p>
+              <div class="text-start">
+                <h6>Contact</h6><hr>
+Email: <span id="pEmail">[email&#160;protected]</span></p>
+                <p class="small">Phone: <span id="pPhone">+91 98765 43210</span></p>
+                <p class="small">Location: <span id="pLocation">City, Country</span></p>
+                <p class="small">LinkedIn: <span id="pLinkedin">linkedin.com/in/you</span></p>
+              </div>
+              <div class="text-start mt-3">
+                <h6>Summary</h6><hr>
+                <p class="small" id="pSummary" style="color:var(--muted);">Professional summary will appear here.</p>
+              </div>
+              <div class="text-start mt-3">
+                <h6>Work Experience</h6><hr>
+                <div id="pWorkExperience"><p class="small" style="color:var(--muted);">Your work experience will appear here.</p></div>
+              </div>
+              <div class="text-start mt-3">
+                <h6>Education</h6><hr>
+                <div id="pEducation"><p class="small" style="color:var(--muted);">Your education will appear here.</p></div>
+              </div>
+              <div class="text-start mt-3">
+                <h6>Key Skills</h6><hr>
+                <div id="pSkills"><p class="small" style="color:var(--muted);">Your skills will appear here.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FOOTER ────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-3 mb-4">
+          <div class="footer-brand">Job Qwick ✦</div>
+          <p style="font-size:.85rem;color:var(--muted);line-height:1.7;margin-top:8px;">Your journey to the right job starts here.</p>
+        </div>
+        <div class="col-lg-2 col-md-3 mb-4">
+          <h6>Company</h6>
+          <ul><li><a href="#">About Us</a></li><li><a href="#">Careers</a></li><li><a href="#">Blog</a></li></ul>
+        </div>
+        <div class="col-lg-2 col-md-3 mb-4">
+          <h6>Resources</h6>
+          <ul><li><a href="#">Help Center</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li></ul>
+        </div>
+        <div class="col-lg-2 col-md-3 mb-4">
+          <h6>Connect</h6>
+          <ul><li><a href="#">Contact Us</a></li><li><a href="#">Premium</a></li></ul>
+        </div>
+        <div class="col-lg-3 col-md-3 mb-4">
+          <h6>Follow Us</h6>
+          <div class="social-icons">
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-twitter"></i></a>
+            <a href="#"><i class="bi bi-linkedin"></i></a>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr style="border-color:var(--border);margin:20px 0 16px;">
+      <div class="text-center footer-copy">
+        &copy; 2024 Job Qwick. All Rights Reserved. Made with <i class="bi bi-heart-fill text-danger"></i> in India.
+      </div>
+    </div>
+  </footer>
+
+
+  <script>
+    // ── DARK MODE ──────────────────────────────────
+    const toggleBtn = document.getElementById("modeToggle");
+    const body = document.body;
+    function setTheme(mode, animate) {
+      if (animate) body.style.transition =
+        "background-color 0.6s cubic-bezier(.4,0,.2,1), color 0.6s cubic-bezier(.4,0,.2,1)";
+      if (mode === "dark") {
+        body.classList.add("dark-mode"); body.classList.remove("light-mode");
+        toggleBtn.innerHTML = '<i class="bi bi-sun-fill"></i>';
+        localStorage.setItem("mode", "dark");
+      } else {
+        body.classList.remove("dark-mode"); body.classList.add("light-mode");
+        toggleBtn.innerHTML = '<i class="bi bi-moon-fill"></i>';
+        localStorage.setItem("mode", "light");
+      }
+    }
+    setTheme(localStorage.getItem("mode") === "dark" ? "dark" : "light", false);
+    toggleBtn.addEventListener("click", () =>
+      setTheme(body.classList.contains("dark-mode") ? "light" : "dark", true));
+
+    // ── NAVBAR SCROLL HIDE ─────────────────────────
+    const nav = document.getElementById("mainNav");
+    let lastY = 0;
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      nav.classList.toggle("hide", y > lastY && y > 80);
+      nav.classList.toggle("scrolled", y > 20);
+      lastY = y;
+    }, { passive: true });
+
+    // ── DYNAMIC SECTIONS ───────────────────────────
+    let workEntryCount = 1;
+    let eduEntryCount  = 1;
+
+    function cloneSection(templateSelector, containerId, countRef) {
+      const container = document.getElementById(containerId);
+      const template  = container.querySelector(templateSelector);
+      if (!template) return countRef;
+      countRef++;
+      const newEntry = template.cloneNode(true);
+      newEntry.querySelectorAll("input, textarea").forEach(el => {
+        if (el.dataset.entryId) el.dataset.entryId = countRef;
+        el.value = "";
+      });
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "btn-delete";
+      delBtn.innerHTML = '<i class="bi bi-x-circle me-1"></i>Remove Entry';
+      delBtn.onclick = () => { newEntry.remove(); updatePreview(); };
+      newEntry.appendChild(delBtn);
+      container.appendChild(newEntry);
+      newEntry.querySelectorAll(".cv-input").forEach(el => el.addEventListener("input", updatePreview));
+      return countRef;
+    }
+
+    document.getElementById("addWorkExperience").addEventListener("click", () => {
+      workEntryCount = cloneSection(".work-entry", "work-experience-container", workEntryCount);
+    });
+    document.getElementById("addEducationEntry").addEventListener("click", () => {
+      eduEntryCount = cloneSection(".education-entry", "education-container", eduEntryCount);
+    });
+
+    // ── LIVE PREVIEW ───────────────────────────────
+    const previewMap = {
+      fullName: "previewName", jobTitle: "previewTitle",
+      email: "pEmail", phone: "pPhone",
+      location: "pLocation", linkedin: "pLinkedin", summary: "pSummary"
+    };
+
+    function formatDate(d) {
+      if (!d) return "Present";
+      try {
+        const [y, m] = d.split("-");
+        return new Date(y, m - 1).toLocaleString("en-US", { month: "short", year: "numeric" });
+      } catch { return d; }
+    }
+
+    function updatePreview() {
+      // Basic fields
+      for (const [inputId, previewId] of Object.entries(previewMap)) {
+        const inp = document.getElementById(inputId);
+        const prv = document.getElementById(previewId);
+        if (!inp || !prv) continue;
+        let val = inp.value.trim();
+        if (inputId === "linkedin" && val) {
+          val = val.replace(/https?:\/\/(www\.)?linkedin\.com\/in\//, "").replace(/\/$/, "");
+          if (val) val = "linkedin.com/in/" + val;
+        }
+        prv.textContent = val || prv.dataset.default || "";
+      }
+
+      // Work Experience
+      const wContainer = document.getElementById("pWorkExperience");
+      wContainer.innerHTML = "";
+      const wEntries = document.querySelectorAll("#work-experience-container .work-entry");
+      let wHasContent = false;
+      wEntries.forEach(e => {
+        const title   = e.querySelector(".work-title")?.value;
+        const company = e.querySelector(".work-company")?.value;
+        const start   = formatDate(e.querySelector(".work-start")?.value);
+        const end     = formatDate(e.querySelector(".work-end")?.value);
+        const achieve = e.querySelector(".work-achievements")?.value || "";
+        if (!title && !company) return;
+        wHasContent = true;
+        const d = document.createElement("div");
+        d.className = "mb-3";
+        d.innerHTML = `
+          <p style="font-weight:700;margin-bottom:1px;">${title || ""} <span style="font-weight:400;color:var(--muted)">| ${company || ""}</span></p>
+          <p style="font-size:.75rem;color:var(--muted);margin-bottom:4px;">${start} – ${end}</p>
+          ${achieve.split("\n").filter(l => l.trim()).map(l => `<p style="font-size:.78rem;margin:0 0 2px 10px;">${l}</p>`).join("")}
+        `;
+        wContainer.appendChild(d);
+      });
+      if (!wHasContent) wContainer.innerHTML = '<p class="small" style="color:var(--muted);">Your work experience will appear here.</p>';
+
+      // Education
+      const eContainer = document.getElementById("pEducation");
+      eContainer.innerHTML = "";
+      let eHasContent = false;
+      document.querySelectorAll("#education-container .education-entry").forEach(e => {
+        const degree = e.querySelector(".edu-degree")?.value;
+        const uni    = e.querySelector(".edu-university")?.value;
+        const year   = e.querySelector(".edu-year")?.value;
+        if (!degree && !uni) return;
+        eHasContent = true;
+        const d = document.createElement("div");
+        d.className = "mb-2";
+        d.innerHTML = `
+          <p style="font-weight:700;margin-bottom:1px;">${degree || ""}</p>
+          <p style="font-size:.78rem;color:var(--muted);">${uni || ""} ${year ? "| " + year : ""}</p>
+        `;
+        eContainer.appendChild(d);
+      });
+      if (!eHasContent) eContainer.innerHTML = '<p class="small" style="color:var(--muted);">Your education will appear here.</p>';
+
+      // Skills
+      const sContainer = document.getElementById("pSkills");
+      const tech = document.getElementById("technicalSkills").value.trim();
+      const soft = document.getElementById("softSkills").value.trim();
+      sContainer.innerHTML = (tech || soft)
+        ? `${tech ? `<p style="font-size:.78rem;margin-bottom:4px;"><strong>Technical:</strong> ${tech}</p>` : ""}${soft ? `<p style="font-size:.78rem;"><strong>Soft:</strong> ${soft}</p>` : ""}`
+        : '<p class="small" style="color:var(--muted);">Your skills will appear here.</p>';
+    }
+
+    // Attach listeners
+    document.querySelectorAll(".cv-input").forEach(el => el.addEventListener("input", updatePreview));
+    updatePreview();
+
+    // ── DOWNLOAD ───────────────────────────────────
+    document.getElementById("cvForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      updatePreview();
+      const el = document.getElementById("cv-preview-content");
+      let txt = "";
+      el.querySelectorAll("h5, h6, p").forEach(node => {
+        const t = node.textContent.trim();
+        if (!t) return;
+        if (node.tagName === "H5") txt += t.toUpperCase() + "\n";
+        else if (node.tagName === "H6") txt += "\n" + t.toUpperCase() + "\n" + "-".repeat(t.length + 2) + "\n";
+        else txt += t + "\n";
+      });
+      const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = (document.getElementById("fullName").value.replace(/[^a-z0-9]/gi, '_').trim() || 'cv') + '.txt';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+  </script>
+</body>
+</html>

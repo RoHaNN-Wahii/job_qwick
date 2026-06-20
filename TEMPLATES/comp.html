@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Job Qwick — Jobs & Companies</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --blue:      #2563eb;
+      --blue-dark: #1d4ed8;
+      --blue-soft: rgba(37,99,235,0.08);
+      --navy:      #0f172a;
+      --muted:     #64748b;
+      --bg:        #f8faff;
+      --white:     #ffffff;
+      --card-bg:   #ffffff;
+      --border:    rgba(0,0,0,0.07);
+      --input-bg:  #f8faff;
+      --transition:0.6s cubic-bezier(.4,0,.2,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--bg); color: var(--navy);
+      min-height: 100vh; display: flex; flex-direction: column;
+      transition: background-color var(--transition), color var(--transition);
+    }
+    h1,h2,h3,h4,h5,h6,.navbar-brand { font-family: 'Manrope', sans-serif; }
+
+    /* ── NAVBAR ─────────────────────────────────────── */
+    .navbar {
+      position: sticky; top: 0; z-index: 1050; padding: 0.9rem 0;
+      background: rgba(255,255,255,0.92) !important;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: transform 0.4s cubic-bezier(.4,0,.2,1),
+                  background-color var(--transition), box-shadow 0.3s;
+    }
+    .navbar.hide { transform: translateY(-100%); }
+    .navbar.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+    .navbar-brand {
+      font-size: 1.4rem; font-weight: 800; letter-spacing: -0.5px;
+      color: var(--navy) !important; text-decoration: none;
+      display: flex; align-items: center; gap: 7px;
+    }
+    .brand-dot { width:8px; height:8px; background:var(--blue); border-radius:50%; display:inline-block; }
+    .nav-link {
+      font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 14.5px;
+      padding: 0.45rem 0.85rem !important; border-radius: 8px; color: var(--navy) !important;
+      transition: color 0.2s, background-color 0.2s;
+    }
+    .nav-link:hover { color: var(--blue) !important; background: var(--blue-soft); }
+    .nav-link.active-pg {
+      background: var(--blue) !important; color: #fff !important;
+      border-radius: 50px; padding: 0.4rem 1.1rem !important;
+    }
+    .nav-cta-login {
+      color: var(--blue) !important; border: 1.5px solid var(--blue);
+      border-radius: 50px; padding: 0.35rem 1.1rem !important;
+      font-weight: 600; font-size: 14.5px; transition: all 0.2s;
+    }
+    .nav-cta-login:hover { background: var(--blue) !important; color: #fff !important; }
+    .nav-cta-signup {
+      background: var(--blue) !important; color: #fff !important;
+      border-radius: 50px; padding: 0.4rem 1.1rem !important;
+      font-weight: 700; font-size: 14.5px; transition: all 0.2s;
+    }
+    .nav-cta-signup:hover { background: var(--blue-dark) !important; }
+    #modeToggle {
+      border: none; background: var(--blue-soft); color: var(--blue);
+      width: 38px; height: 38px; border-radius: 50%; font-size: 1rem;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+    }
+    #modeToggle:hover { background: var(--blue); color: white; transform: rotate(20deg); }
+
+    /* ── PAGE HEADER ─────────────────────────────────── */
+    .page-header {
+      background: linear-gradient(135deg, var(--blue) 0%, #7c3aed 100%);
+      color: white; padding: 60px 0 48px; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .page-header::before {
+      content:''; position:absolute; width:500px; height:500px;
+      border-radius:50%; background:rgba(255,255,255,0.05);
+      top:-200px; right:-100px;
+    }
+    .page-header .container { position: relative; z-index: 1; }
+    .page-header h1 { font-size: clamp(1.8rem,4vw,2.8rem); font-weight:800; letter-spacing:-1px; margin-bottom:8px; }
+    .page-header p  { opacity:.85; font-size:1rem; margin-bottom:28px; }
+
+    /* Search bar in header */
+    .header-search {
+      max-width: 620px; margin: 0 auto;
+      display: flex; align-items: center;
+      background: white; border-radius: 100px;
+      padding: 6px 6px 6px 20px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    }
+    .header-search i { color: var(--muted); font-size: 1rem; flex-shrink:0; }
+    .header-search input {
+      flex: 1; border: none; background: transparent;
+      padding: 10px 12px; font-size: 0.92rem;
+      color: var(--navy); outline: none;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .header-search input::placeholder { color: #94a3b8; }
+
+    /* ── MAIN ────────────────────────────────────────── */
+    main { flex: 1; padding: 48px 0 64px; }
+
+    .section-label {
+      display: inline-block; background: var(--blue-soft); color: var(--blue);
+      font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 0.72rem;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 5px 12px; border-radius: 100px; margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: 1.5rem; font-weight: 800; color: var(--navy);
+      letter-spacing: -0.5px; margin-bottom: 28px;
+    }
+
+    /* ── JOB GRID ────────────────────────────────────── */
+    .job-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .job-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 20px; padding: 24px;
+      display: flex; flex-direction: column;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .job-card::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:3px;
+      background: linear-gradient(90deg, var(--blue), #7c3aed);
+      opacity:0; transition: opacity 0.3s;
+    }
+    .job-card:hover { transform: translateY(-5px); box-shadow: 0 12px 36px rgba(37,99,235,0.12); border-color: transparent; }
+    .job-card:hover::before { opacity: 1; }
+
+    .job-company { font-size: 0.8rem; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+    .job-title   { font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .job-desc    { font-size: 0.85rem; color: var(--muted); line-height: 1.65; flex: 1; margin-bottom: 16px; }
+    .job-meta    { font-size: 0.8rem; color: var(--muted); margin-bottom: 16px; }
+    .job-meta i  { color: var(--blue); margin-right: 4px; }
+
+    .badge-pill {
+      display: inline-block; padding: 3px 10px; border-radius: 100px;
+      font-size: 0.7rem; font-weight: 700; margin-bottom: 12px;
+      font-family: 'Manrope', sans-serif;
+    }
+
+    .btn-apply-card {
+      width: 100%; background: var(--blue); color: white; border: none;
+      border-radius: 50px; padding: 10px;
+      font-family: 'Manrope', sans-serif; font-size: 0.88rem; font-weight: 700;
+      cursor: pointer; transition: background 0.2s, transform 0.2s;
+      box-shadow: 0 4px 12px rgba(37,99,235,0.2);
+    }
+    .btn-apply-card:hover { background: var(--blue-dark); transform: translateY(-1px); }
+
+    /* No results */
+    #noResults {
+      text-align: center; padding: 60px 20px; color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* ── APPLY MODAL ─────────────────────────────────── */
+    .modal-content {
+      border: none; border-radius: 20px;
+      background: var(--card-bg);
+      transition: background-color var(--transition);
+    }
+    .modal-header { border-bottom: 1px solid var(--border); padding: 1.4rem 1.6rem 1rem; }
+    .modal-body   { padding: 1.4rem 1.6rem; }
+    .modal-footer { border-top: 1px solid var(--border); padding: 1rem 1.6rem; }
+    .modal-title  { font-weight: 800; font-size: 1.1rem; color: var(--navy); }
+
+    .modal-form-label {
+      font-family: 'Manrope', sans-serif; font-weight: 600;
+      font-size: 0.85rem; color: var(--navy); margin-bottom: 6px;
+      display: block;
+    }
+    .modal-form-control {
+      width: 100%; background: var(--input-bg); border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 0.65rem 1rem;
+      font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--navy);
+      transition: border-color 0.2s, background-color var(--transition);
+      resize: vertical;
+    }
+    .modal-form-control:focus { border-color: var(--blue); outline: none; box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+    .modal-form-control::placeholder { color: #94a3b8; }
+
+    .btn-modal-primary {
+      background: linear-gradient(135deg, var(--blue), #7c3aed);
+      color: white; border: none; border-radius: 50px;
+      padding: 10px 28px; font-family: 'Manrope', sans-serif;
+      font-weight: 700; font-size: 0.9rem; cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(37,99,235,0.3);
+    }
+    .btn-modal-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(37,99,235,0.4); }
+
+    .btn-modal-secondary {
+      background: transparent; color: var(--muted); border: 1.5px solid var(--border);
+      border-radius: 50px; padding: 10px 24px;
+      font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 0.9rem;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .btn-modal-secondary:hover { border-color: var(--muted); color: var(--navy); }
+
+    .gate-icon-wrap {
+      width: 64px; height: 64px; background: var(--blue-soft); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; color: var(--blue); margin: 0 auto 16px;
+    }
+
+    /* ── TOAST ───────────────────────────────────────── */
+    .toast { border-radius: 14px !important; font-family: 'Manrope', sans-serif; font-size: 0.88rem; }
+
+    /* ── FOOTER ──────────────────────────────────────── */
+    .site-footer {
+      background: var(--white); border-top: 1px solid var(--border);
+      padding: 60px 0 28px;
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+    .footer-brand { font-family:'Manrope',sans-serif; font-size:1.2rem; font-weight:800; color:var(--navy); letter-spacing:-0.5px; margin-bottom:10px; }
+    .site-footer h6 { font-family:'Manrope',sans-serif; font-weight:700; font-size:0.85rem; color:var(--navy); margin-bottom:16px; }
+    .site-footer ul { list-style:none; padding:0; }
+    .site-footer ul li { margin-bottom:10px; }
+    .site-footer a { color:var(--muted); text-decoration:none; font-size:0.88rem; transition:color 0.2s; }
+    .site-footer a:hover { color:var(--blue); }
+    .social-icons a { font-size:1.3rem; margin-right:14px; color:var(--muted); transition:color 0.2s,transform 0.2s; display:inline-block; }
+    .social-icons a:hover { color:var(--blue); transform:translateY(-3px); }
+    .footer-copy { font-size:0.82rem; color:var(--muted); }
+
+    /* ── DARK MODE ───────────────────────────────────── */
+    body.dark-mode {
+      --bg:        #0b0f1a;
+      --navy:      #f1f5f9;
+      --muted:     #64748b;
+      --card-bg:   #131929;
+      --border:    rgba(255,255,255,0.07);
+      --blue-soft: rgba(37,99,235,0.15);
+      --input-bg:  #1a2236;
+      --white:     #0d111e;
+    }
+    body.dark-mode .navbar { background: rgba(11,15,26,0.92) !important; border-bottom-color: rgba(255,255,255,0.06); }
+    body.dark-mode .navbar-brand, body.dark-mode .nav-link { color: #f1f5f9 !important; }
+    body.dark-mode .section-title { color: #f1f5f9; }
+    body.dark-mode .job-title { color: #f1f5f9; }
+    body.dark-mode .modal-title { color: #f1f5f9; }
+    body.dark-mode .modal-form-label { color: #f1f5f9; }
+    body.dark-mode .modal-form-control { color: #f1f5f9; }
+    body.dark-mode .modal-form-control::placeholder { color: #475569; }
+    body.dark-mode .site-footer { background: #0d111e; border-top-color: rgba(255,255,255,0.06); }
+    body.dark-mode .footer-brand, body.dark-mode .site-footer h6 { color: #f1f5f9; }
+    body.dark-mode #modeToggle { background: rgba(37,99,235,0.2); color: #93c5fd; }
+    body.dark-mode .header-search { background: #131929; }
+    body.dark-mode .header-search input { color: #f1f5f9; }
+    body.dark-mode .dropdown-menu { background: #131929; border-color: rgba(255,255,255,0.07); }
+    body.dark-mode .dropdown-item { color: #f1f5f9; }
+  </style>
+</head>
+<body class="light-mode">
+
+  <!-- ── NAVBAR ───────────────────────────────────── -->
+  <nav class="navbar navbar-expand-lg" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand" href="{% url 'index' %}">Job Qwick <span class="brand-dot"></span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center gap-1">
+          <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+          <li class="nav-item"><a class="nav-link active-pg" href="{% url 'comp' %}">Jobs & Companies</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'cv' %}">CV Builder</a></li>
+
+          {% if request.user.is_authenticated %}
+          <li class="nav-item dropdown ms-2">
+            <a class="nav-link dropdown-toggle d-flex align-items-center gap-1" href="#" data-bs-toggle="dropdown">
+              <i class="bi bi-person-circle fs-5"></i>
+              <span class="fw-bold">{{ request.user.first_name|default:request.user.username }}</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+              <li><a class="dropdown-item" href="{% url 'profile' %}"><i class="bi bi-person me-2"></i>My profile</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                <form method="POST" action="{% url 'logout' %}" style="margin:0;">
+                  {% csrf_token %}
+                  <button type="submit" class="dropdown-item text-danger" style="background:none;border:none;width:100%;text-align:left;padding:0.35rem 1rem;">
+                    <i class="bi bi-box-arrow-right me-2"></i>Logout
+                  </button>
+                </form>
+              </li>
+            </ul>
+          </li>
+          {% else %}
+          <li class="d-flex align-items-center gap-2 ms-2">
+            <a class="nav-link nav-cta-login" href="{% url 'login' %}">Login</a>
+            <a class="nav-link nav-cta-signup" href="{% url 'signup' %}">Sign Up</a>
+          </li>
+          {% endif %}
+          <li class="nav-item ms-2">
+            <button id="modeToggle" aria-label="Toggle theme"><i class="bi bi-moon-fill"></i></button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── PAGE HEADER ───────────────────────────────── -->
+  <header class="page-header">
+    <div class="container">
+      <h1>Delhi NCR Opportunities</h1>
+      <p>From Peons to CEOs — Your journey starts here.</p>
+      <div class="header-search">
+        <i class="bi bi-search"></i>
+        <input type="text" id="searchInput"
+               placeholder="Search jobs, companies, or experience..."
+               oninput="filterJobs()">
+      </div>
+    </div>
+  </header>
+
+  <!-- ── MAIN ─────────────────────────────────────── -->
+  <main>
+    <div class="container">
+      <span class="section-label">All Openings</span>
+      <div class="section-title">All Sectors & Levels</div>
+
+      <div class="job-grid" id="jobGrid">
+
+        <div class="job-card" data-title="Office Peon MTS" data-company="Corporate Hub">
+          <p class="job-company"><i class="bi bi-building me-1"></i>Corporate Hub</p>
+          <h5 class="job-title">Office Peon / MTS</h5>
+          <span class="badge-pill bg-secondary bg-opacity-10 text-secondary">Support</span>
+          <p class="job-desc">Assisting in daily office chores, file management and general support duties.</p>
+          <p class="job-meta"><i class="bi bi-geo-alt"></i>Noida &nbsp;|&nbsp; ₹15,000 PM</p>
+          <button class="btn-apply-card" onclick="applyJob('Office Peon / MTS','Corporate Hub')">View & Apply</button>
+        </div>
+
+        <div class="job-card" data-title="Full Stack Developer" data-company="Nexus Tech">
+          <p class="job-company"><i class="bi bi-building me-1"></i>Nexus Tech</p>
+          <h5 class="job-title">Full Stack Developer</h5>
+          <span class="badge-pill bg-primary bg-opacity-10 text-primary">Full-time</span>
+          <p class="job-desc">Building dynamic web apps using Django and React in a fast-paced startup environment.</p>
+          <p class="job-meta"><i class="bi bi-geo-alt"></i>Gurugram &nbsp;|&nbsp; ₹12L PA</p>
+          <button class="btn-apply-card" onclick="applyJob('Full Stack Developer','Nexus Tech')">View & Apply</button>
+        </div>
+
+        <div class="job-card" data-title="Chief Financial Officer CFO" data-company="Sterling Bank">
+          <p class="job-company"><i class="bi bi-building me-1"></i>Sterling Bank</p>
+          <h5 class="job-title">Chief Financial Officer (CFO)</h5>
+          <span class="badge-pill bg-success bg-opacity-10 text-success">Senior</span>
+          <p class="job-desc">Leading global financial strategies, investments and regulatory compliance.</p>
+          <p class="job-meta"><i class="bi bi-geo-alt"></i>New Delhi &nbsp;|&nbsp; ₹45L+ PA</p>
+          <button class="btn-apply-card" onclick="applyJob('CFO','Sterling Bank')">View & Apply</button>
+        </div>
+
+        <div class="job-card" data-title="UI UX Designer" data-company="DesignCo">
+          <p class="job-company"><i class="bi bi-building me-1"></i>DesignCo</p>
+          <h5 class="job-title">UI/UX Designer</h5>
+          <span class="badge-pill bg-secondary bg-opacity-10 text-secondary">Remote</span>
+          <p class="job-desc">Crafting beautiful interfaces for mobile and web platforms using Figma and Adobe XD.</p>
+          <p class="job-meta"><i class="bi bi-geo-alt"></i>Noida &nbsp;|&nbsp; ₹8L PA</p>
+          <button class="btn-apply-card" onclick="applyJob('UI/UX Designer','DesignCo')">View & Apply</button>
+        </div>
+
+        <div class="job-card" data-title="Data Analyst" data-company="Analytics India">
+          <p class="job-company"><i class="bi bi-building me-1"></i>Analytics India</p>
+          <h5 class="job-title">Data Analyst</h5>
+          <span class="badge-pill bg-primary bg-opacity-10 text-primary">Full-time</span>
+          <p class="job-desc">Analyzing business data to drive strategic decisions and produce actionable insights.</p>
+          <p class="job-meta"><i class="bi bi-geo-alt"></i>Delhi &nbsp;|&nbsp; ₹9L PA</p>
+          <button class="btn-apply-card" onclick="applyJob('Data Analyst','Analytics India')">View & Apply</button>
+        </div>
+
+        <div class="job-card" data-title="HR Manager" data-company="TalentBridge">
+          <p class="job-company"><i class="bi bi-building me-1"></i>TalentBridge</p>
+          <h5 class="job-title">HR Manager</h5>
+          <span class="badge-pill bg-primary bg-opacity-10 text-primary">Full-time</span>
+          <p class="job-desc">Managing recruitment, onboarding, and employee relations for a growing team.</p>
+          <p class="job-meta"><i class="bi bi-geo-alt"></i>Gurugram &nbsp;|&nbsp; ₹10L PA</p>
+          <button class="btn-apply-card" onclick="applyJob('HR Manager','TalentBridge')">View & Apply</button>
+        </div>
+
+      </div>
+
+      <div id="noResults" style="display:none;">
+        <i class="bi bi-search" style="font-size:2rem;color:var(--muted);display:block;margin-bottom:12px;"></i>
+        No jobs found matching your search.
+      </div>
+    </div>
+  </main>
+
+  <!-- ── APPLY MODAL ───────────────────────────────── -->
+  <div class="modal fade" id="applyModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="applyModalTitle">Apply for Job</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <!-- Not logged in -->
+          <div id="applyLoginPrompt" class="d-none text-center py-2">
+            <div class="gate-icon-wrap"><i class="bi bi-lock-fill"></i></div>
+            <h6 style="font-weight:700;margin-bottom:8px;">Login Required</h6>
+            <p style="font-size:.88rem;color:var(--muted);margin-bottom:20px;">You need to be logged in to apply for this job.</p>
+            <a href="{% url 'login' %}" class="btn-modal-primary" style="text-decoration:none;display:inline-block;">Login / Sign Up</a>
+          </div>
+          <!-- Logged in -->
+          <div id="applyForm">
+            <p style="font-size:.85rem;color:var(--muted);margin-bottom:16px;">
+              Applying as: <strong id="applyingAs" style="color:var(--blue);"></strong>
+            </p>
+            <div class="mb-3">
+              <label class="modal-form-label">Cover Note <span style="font-weight:400;color:var(--muted);">(Optional)</span></label>
+              <textarea class="modal-form-control" rows="3" placeholder="Tell us why you're a great fit..."></textarea>
+            </div>
+            <div class="mb-2">
+              <label class="modal-form-label">Resume</label>
+              <div class="d-flex align-items-center gap-2 flex-wrap">
+                <a href="{% url 'cv' %}" style="color:var(--blue);font-size:.85rem;font-weight:600;text-decoration:none;">
+                  <i class="bi bi-file-earmark-plus me-1"></i>Create CV
+                </a>
+                <span style="color:var(--muted);font-size:.82rem;">or upload</span>
+                <input type="file" style="font-size:.82rem;flex:1;min-width:0;" accept=".pdf,.doc,.docx">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer" id="applyFooter">
+          <button type="button" class="btn-modal-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn-modal-primary" onclick="submitApplication()">Submit Application</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SUCCESS TOAST ─────────────────────────────── -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="successToast" class="toast text-white bg-success border-0">
+      <div class="d-flex">
+        <div class="toast-body fw-semibold">
+          <i class="bi bi-check-circle-fill me-2"></i>
+          <span id="toastMsg">Application submitted!</span>
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FOOTER ────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-3 mb-4">
+          <div class="footer-brand">Job Qwick ✦</div>
+          <p style="font-size:.85rem;color:var(--muted);line-height:1.7;margin-top:8px;">Your journey to the right job starts here.</p>
+        </div>
+        <div class="col-lg-2 col-md-3 mb-4">
+          <h6>Company</h6>
+          <ul><li><a href="#">About Us</a></li><li><a href="#">Careers</a></li><li><a href="#">Blog</a></li></ul>
+        </div>
+        <div class="col-lg-2 col-md-3 mb-4">
+          <h6>Resources</h6>
+          <ul><li><a href="#">Help Center</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li></ul>
+        </div>
+        <div class="col-lg-2 col-md-3 mb-4">
+          <h6>Connect</h6>
+          <ul><li><a href="#">Contact Us</a></li><li><a href="#">Premium</a></li></ul>
+        </div>
+        <div class="col-lg-3 col-md-3 mb-4">
+          <h6>Follow Us</h6>
+          <div class="social-icons">
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-twitter"></i></a>
+            <a href="#"><i class="bi bi-linkedin"></i></a>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr style="border-color:var(--border);margin:20px 0 16px;">
+      <div class="text-center footer-copy">
+        &copy; 2026 Job Qwick. All Rights Reserved. Made with <i class="bi bi-heart-fill text-danger"></i> in India.
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // ── DARK MODE ──────────────────────────────────
+    const toggleBtn = document.getElementById("modeToggle");
+    const body = document.body;
+    function setTheme(mode, animate) {
+      if (animate) body.style.transition =
+        "background-color 0.6s cubic-bezier(.4,0,.2,1), color 0.6s cubic-bezier(.4,0,.2,1)";
+      if (mode === "dark") {
+        body.classList.add("dark-mode"); body.classList.remove("light-mode");
+        toggleBtn.innerHTML = '<i class="bi bi-sun-fill"></i>';
+        localStorage.setItem("mode", "dark");
+      } else {
+        body.classList.remove("dark-mode"); body.classList.add("light-mode");
+        toggleBtn.innerHTML = '<i class="bi bi-moon-fill"></i>';
+        localStorage.setItem("mode", "light");
+      }
+    }
+    setTheme(localStorage.getItem("mode") === "dark" ? "dark" : "light", false);
+    toggleBtn.addEventListener("click", () =>
+      setTheme(body.classList.contains("dark-mode") ? "light" : "dark", true));
+
+    // ── NAVBAR SCROLL HIDE ─────────────────────────
+    const nav = document.getElementById("mainNav");
+    let lastY = 0;
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      nav.classList.toggle("hide", y > lastY && y > 80);
+      nav.classList.toggle("scrolled", y > 20);
+      lastY = y;
+    }, { passive: true });
+
+    // ── SEARCH FILTER ──────────────────────────────
+    function filterJobs() {
+      const q = document.getElementById("searchInput").value.toLowerCase();
+      const cards = document.querySelectorAll(".job-card");
+      let visible = 0;
+      cards.forEach(card => {
+        const text = (card.dataset.title + " " + card.dataset.company + " " + card.textContent).toLowerCase();
+        const show = text.includes(q);
+        card.style.display = show ? "" : "none";
+        if (show) visible++;
+      });
+      document.getElementById("noResults").style.display = visible === 0 ? "block" : "none";
+    }
+
+    // ── APPLY JOB ──────────────────────────────────
+    let currentJob = "";
+    function applyJob(title, company) {
+      currentJob = title + " at " + company;
+      document.getElementById("applyModalTitle").textContent = title + " @ " + company;
+      const user = getUser();
+      if (user) {
+        document.getElementById("applyLoginPrompt").classList.add("d-none");
+        document.getElementById("applyForm").classList.remove("d-none");
+        document.getElementById("applyFooter").classList.remove("d-none");
+        document.getElementById("applyingAs").textContent = user.name || user.email;
+      } else {
+        document.getElementById("applyLoginPrompt").classList.remove("d-none");
+        document.getElementById("applyForm").classList.add("d-none");
+        document.getElementById("applyFooter").classList.add("d-none");
+      }
+      new bootstrap.Modal(document.getElementById("applyModal")).show();
+    }
+
+    function submitApplication() {
+      bootstrap.Modal.getInstance(document.getElementById("applyModal")).hide();
+      document.getElementById("toastMsg").textContent = "Application sent for " + currentJob + "!";
+      new bootstrap.Toast(document.getElementById("successToast")).show();
+    }
+  </script>
+</body>
+</html>

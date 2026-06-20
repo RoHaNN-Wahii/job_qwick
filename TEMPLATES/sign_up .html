@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Job Qwick — Sign Up</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue:#2563eb; --blue-dark:#1d4ed8; --blue-soft:rgba(37,99,235,0.08);
+      --navy:#0f172a; --muted:#64748b; --bg:#f8faff; --white:#ffffff;
+      --card-bg:#ffffff; --border:rgba(0,0,0,0.07); --input-bg:#f8faff;
+      --transition:0.6s cubic-bezier(.4,0,.2,1);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:"DM Sans",sans-serif;min-height:100vh;display:flex;flex-direction:column;
+         background-color:var(--bg);color:var(--navy);
+         transition:background-color var(--transition),color var(--transition);}
+    h1,h2,h3,h4,h5,h6,.navbar-brand,.btn{font-family:"Manrope",sans-serif;}
+
+    .navbar{position:sticky;top:0;z-index:1050;padding:0.9rem 0;
+            background:rgba(255,255,255,0.92)!important;backdrop-filter:blur(14px);
+            -webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border);
+            transition:transform 0.4s cubic-bezier(.4,0,.2,1),background-color var(--transition),box-shadow 0.3s ease;}
+    .navbar.hide{transform:translateY(-100%);}
+    .navbar.scrolled{box-shadow:0 4px 24px rgba(0,0,0,0.08);}
+    .navbar-brand{font-family:"Manrope",sans-serif;font-size:1.4rem;font-weight:800;
+                  letter-spacing:-0.5px;color:var(--navy)!important;text-decoration:none;
+                  display:flex;align-items:center;gap:7px;}
+    .brand-dot{width:8px;height:8px;background:var(--blue);border-radius:50%;display:inline-block;}
+    .nav-link{font-family:"Manrope",sans-serif;font-weight:600;font-size:14.5px;
+              padding:0.45rem 0.85rem!important;border-radius:8px;color:var(--navy)!important;
+              transition:color 0.2s,background-color 0.2s;}
+    .nav-link:hover{color:var(--blue)!important;background-color:var(--blue-soft);}
+    .nav-link.active-pg{background-color:var(--blue)!important;color:#fff!important;
+                        border-radius:50px;padding:0.4rem 1.1rem!important;}
+    .nav-cta-login{color:var(--blue)!important;border:1.5px solid var(--blue);border-radius:50px;
+                   padding:0.35rem 1.1rem!important;font-weight:600;font-size:14.5px;transition:all 0.2s;}
+    .nav-cta-login:hover{background-color:var(--blue)!important;color:#fff!important;}
+    .already-text{font-size:0.85rem;color:var(--muted);font-family:"DM Sans",sans-serif;
+                  white-space:nowrap;}
+    #modeToggle{border:none;background:var(--blue-soft);color:var(--blue);width:38px;height:38px;
+                border-radius:50%;font-size:1rem;cursor:pointer;display:flex;align-items:center;
+                justify-content:center;transition:all 0.2s;}
+    #modeToggle:hover{background:var(--blue);color:white;transform:rotate(20deg);}
+    #userNavItem{display:none;}
+    #guestNavItems{display:flex;align-items:center;gap:8px;}
+
+    .form-wrapper{flex:1;display:flex;align-items:center;justify-content:center;padding:2.5rem 1rem;}
+    .register-card{width:100%;max-width:480px;background:var(--card-bg);border-radius:24px;
+                   box-shadow:0 8px 40px rgba(37,99,235,0.12);padding:2.8rem 2.4rem;
+                   border:1px solid var(--border);
+                   transition:background-color var(--transition),box-shadow var(--transition);}
+    .logo-icon{width:54px;height:54px;background:linear-gradient(135deg,var(--blue),#7c3aed);
+               border-radius:16px;display:flex;align-items:center;justify-content:center;
+               color:white;font-size:1.5rem;margin:0 auto 1.2rem;
+               box-shadow:0 6px 20px rgba(37,99,235,0.3);}
+    .card-title{font-size:1.6rem;font-weight:800;color:var(--navy);text-align:center;
+                letter-spacing:-0.5px;margin-bottom:6px;}
+    .card-sub{text-align:center;color:var(--muted);font-size:0.88rem;margin-bottom:1.8rem;}
+    .form-label{font-family:"Manrope",sans-serif;font-weight:600;font-size:0.85rem;
+                color:var(--navy);margin-bottom:6px;}
+    .form-control{background-color:var(--input-bg);border:1.5px solid var(--border);
+                  border-radius:12px;padding:0.7rem 1rem;font-family:"DM Sans",sans-serif;
+                  font-size:0.92rem;color:var(--navy);
+                  transition:border-color 0.2s,box-shadow 0.2s,background-color var(--transition);}
+    .form-control:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,0.12);
+                        background-color:var(--white);outline:none;}
+    .form-control::placeholder{color:#94a3b8;}
+    .pw-wrap{position:relative;}
+    .pw-wrap .form-control{padding-right:2.8rem;}
+    .pw-toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);cursor:pointer;
+               color:var(--muted);font-size:1rem;background:none;border:none;padding:0;
+               display:flex;align-items:center;justify-content:center;transition:color 0.2s;z-index:5;}
+    .pw-toggle:hover{color:var(--blue);}
+    .strength-bar{height:4px;border-radius:10px;background:#e2e8f0;margin-top:8px;overflow:hidden;}
+    .strength-fill{height:100%;border-radius:10px;width:0%;transition:width 0.4s,background-color 0.4s;}
+    .strength-text{font-size:0.75rem;margin-top:4px;font-weight:600;}
+    .captcha-box{border:1.5px solid var(--border);border-radius:12px;background:var(--input-bg);
+                 padding:0.85rem 1rem;display:flex;align-items:center;gap:12px;margin:1rem 0;
+                 transition:background-color var(--transition),border-color var(--transition);}
+    .captcha-box input[type="checkbox"]{width:18px;height:18px;accent-color:var(--blue);
+                                        cursor:pointer;flex-shrink:0;}
+    .captcha-box label{font-size:0.88rem;font-weight:500;color:var(--navy);cursor:pointer;margin:0;}
+    .captcha-logo{width:32px;margin-left:auto;opacity:0.7;flex-shrink:0;}
+    .form-check-input{accent-color:var(--blue);width:16px;height:16px;cursor:pointer;}
+    .form-check-label{font-size:0.85rem;color:var(--muted);}
+    .form-check-label a{color:var(--blue);font-weight:600;text-decoration:none;}
+    .form-check-label a:hover{text-decoration:underline;}
+    .btn-submit{width:100%;background:linear-gradient(135deg,var(--blue),#7c3aed);color:white;
+                border:none;border-radius:50px;padding:0.85rem;font-family:"Manrope",sans-serif;
+                font-size:0.95rem;font-weight:700;cursor:pointer;
+                transition:transform 0.2s,box-shadow 0.2s;
+                box-shadow:0 6px 24px rgba(37,99,235,0.3);margin-top:0.5rem;}
+    .btn-submit:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(37,99,235,0.4);}
+    .btn-submit:active{transform:scale(0.98);}
+    .alert{border-radius:12px;font-size:0.88rem;border:none;}
+    .alert-danger{background:#fef2f2;color:#dc2626;}
+    .alert-success{background:#f0fdf4;color:#16a34a;}
+
+    .site-footer{background:var(--white);border-top:1px solid var(--border);padding:60px 0 28px;
+                 margin-top:auto;transition:background-color var(--transition),border-color var(--transition);}
+    .footer-brand{font-family:"Manrope",sans-serif;font-size:1.2rem;font-weight:800;
+                  color:var(--navy);letter-spacing:-0.5px;margin-bottom:10px;}
+    .site-footer h6{font-family:"Manrope",sans-serif;font-weight:700;font-size:0.85rem;
+                    color:var(--navy);margin-bottom:16px;}
+    .site-footer ul{list-style:none;padding:0;}
+    .site-footer ul li{margin-bottom:10px;}
+    .site-footer a{color:var(--muted);text-decoration:none;font-size:0.88rem;transition:color 0.2s;}
+    .site-footer a:hover{color:var(--blue);}
+    .social-icons a{font-size:1.3rem;margin-right:14px;color:var(--muted);
+                    transition:color 0.2s,transform 0.2s;display:inline-block;}
+    .social-icons a:hover{color:var(--blue);transform:translateY(-3px);}
+    .footer-copy{font-size:0.82rem;color:var(--muted);}
+
+    body.dark-mode{--bg:#0b0f1a;--navy:#f1f5f9;--muted:#64748b;--card-bg:#131929;
+                   --border:rgba(255,255,255,0.07);--blue-soft:rgba(37,99,235,0.15);
+                   --input-bg:#1a2236;--white:#0d111e;}
+    body.dark-mode .navbar{background:rgba(11,15,26,0.92)!important;border-bottom-color:rgba(255,255,255,0.06);}
+    body.dark-mode .navbar-brand{color:#f1f5f9!important;}
+    body.dark-mode .nav-link{color:#f1f5f9!important;}
+    body.dark-mode .already-text{color:#64748b;}
+    body.dark-mode .form-control{color:#f1f5f9;}
+    body.dark-mode .form-control::placeholder{color:#475569;}
+    body.dark-mode .card-title{color:#f1f5f9;}
+    body.dark-mode .form-label{color:#f1f5f9;}
+    body.dark-mode .captcha-box label{color:#f1f5f9;}
+    body.dark-mode .input-group-text{background:var(--input-bg)!important;border-color:var(--border)!important;color:#93c5fd!important;}
+    body.dark-mode .site-footer{background:#0d111e;border-top-color:rgba(255,255,255,0.06);}
+    body.dark-mode .footer-brand,body.dark-mode .site-footer h6{color:#f1f5f9;}
+    body.dark-mode #modeToggle{background:rgba(37,99,235,0.2);color:#93c5fd;}
+    body.dark-mode .modal-content{background:#131929;color:#f1f5f9;border-color:rgba(255,255,255,0.07);}
+    body.dark-mode .strength-bar{background:#1e293b;}
+  </style>
+</head>
+<body class="light-mode">
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand" href="{% url 'index' %}">
+        Job Qwick <span class="brand-dot"></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center gap-1">
+
+          <!-- Logged in user dropdown -->
+          <li class="nav-item dropdown ms-2" id="userNavItem">
+            <a class="nav-link dropdown-toggle d-flex align-items-center gap-1" href="#" data-bs-toggle="dropdown">
+              <i class="bi bi-person-circle fs-5"></i>
+              <span class="fw-bold" id="navUsername">User</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+              <li><a class="dropdown-item" href="{% url 'profile' %}"><i class="bi bi-person me-2"></i>My profile</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item text-danger" href="#" onclick="logout()"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+            </ul>
+          </li>
+
+          <!-- Guest nav — Already have an account? + Login -->
+          <li id="guestNavItems" class="d-flex align-items-center gap-2 ms-2">
+            <span class="already-text">Already have an account?</span>
+            <a class="nav-link nav-cta-login" href="{% url 'login' %}">Login</a>
+          </li>
+
+          <li class="nav-item ms-2">
+            <button id="modeToggle" aria-label="Toggle theme">
+              <i class="bi bi-moon-fill"></i>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- FORM -->
+  <div class="form-wrapper">
+    <div class="register-card">
+      <div class="logo-icon"><i class="bi bi-briefcase-fill"></i></div>
+      <h2 class="card-title">Create Your Account</h2>
+      <p class="card-sub">Join Job Qwick — Find your dream job!</p>
+
+      <div id="signupAlert"   class="alert alert-danger  d-none mb-3"></div>
+      <div id="signupSuccess" class="alert alert-success d-none mb-3">
+        <i class="bi bi-check-circle-fill me-2"></i>Account created! Please complete your profile...
+      </div>
+
+      <form method="POST" action="{% url 'signup' %}">
+        {% csrf_token %}
+        {% for message in messages %}
+        <div class="alert alert-danger mb-3">{{ message }}</div>
+        {% endfor %}
+        <div class="mb-3">
+          <label for="name" class="form-label">Full Name</label>
+          <input type="text" class="form-control" id="name" name="name" placeholder="Enter your full name" required>
+        </div>
+        <div class="mb-3">
+          <label for="email" class="form-label">Email Address</label>
+          <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email" required>
+        </div>
+        <div class="mb-3">
+          <label for="mobile" class="form-label">Mobile Number</label>
+          <div class="input-group">
+            <span class="input-group-text" style="background:var(--input-bg);border:1.5px solid var(--border);border-right:none;border-radius:12px 0 0 12px;font-family:'Manrope',sans-serif;font-weight:700;font-size:0.9rem;color:var(--blue);padding:0.7rem 1rem;transition:background-color var(--transition);">+91</span>
+            <input type="tel" class="form-control" id="mobile" name="mobile"
+                   placeholder="10-digit mobile number"
+                   maxlength="10" inputmode="numeric"
+                   style="border-left:none;border-radius:0 12px 12px 0;"
+                   required>
+          </div>
+          <div style="font-size:0.75rem;color:var(--muted);margin-top:4px;">Must be a valid 10-digit Indian mobile number.</div>
+        </div>
+        <div class="mb-1">
+          <label for="password" class="form-label">Password</label>
+          <div class="pw-wrap">
+            <input type="password" class="form-control" id="password" name="password"
+                   placeholder="Min 8 chars + 1 special character" required>
+            <button type="button" class="pw-toggle" id="togglePassword" tabindex="-1">
+              <i class="bi bi-eye-slash"></i>
+            </button>
+          </div>
+          <div class="strength-bar mt-2"><div class="strength-fill" id="strengthFill"></div></div>
+          <div class="strength-text text-muted" id="strengthText"></div>
+        </div>
+        <div class="mb-3 mt-3">
+          <label for="confirmPassword" class="form-label">Confirm Password</label>
+          <div class="pw-wrap">
+            <input type="password" class="form-control" id="confirmPassword" name="confirm_password"
+                   placeholder="Re-enter your password" required>
+            <button type="button" class="pw-toggle" id="toggleConfirmPassword" tabindex="-1">
+              <i class="bi bi-eye-slash"></i>
+            </button>
+          </div>
+        </div>
+        <div class="captcha-box">
+          <input type="checkbox" id="captchaCheck" required>
+          <label for="captchaCheck">I am not a robot</label>
+          <img src="https://www.gstatic.com/recaptcha/api2/logo_48.png" class="captcha-logo" alt="reCAPTCHA">
+        </div>
+        <div class="mb-3 form-check">
+          <input type="checkbox" class="form-check-input" id="terms" required>
+          <label class="form-check-label" for="terms">
+            I agree to the
+            <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Terms & Conditions</a>
+          </label>
+        </div>
+        <button type="submit" class="btn-submit">Create Account</button>
+      </form>
+      <!-- ✅ Bottom login link REMOVED -->
+    </div>
+  </div>
+
+  <!-- TERMS MODAL -->
+  <div class="modal fade" id="termsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 rounded-4">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold">
+            Terms & Conditions
+            <span class="badge bg-warning text-dark ms-2" style="font-size:.7rem;">Demo</span>
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" style="max-height:300px;overflow-y:auto;font-size:.9rem;">
+          <p><strong>Notice:</strong> This is a demo version. No data is sent to any server.</p>
+          <ul class="mt-2" style="line-height:2;">
+            <li>This site is for demo / testing purposes only.</li>
+            <li>Accounts are stored locally in your browser (localStorage).</li>
+            <li>No guarantee of data privacy during the demo period.</li>
+            <li>We reserve the right to restrict access to any user.</li>
+            <li>By registering, you consent to these demo conditions.</li>
+          </ul>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-secondary btn-sm rounded-pill px-4" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-3 mb-4">
+          <div class="footer-brand">Job Qwick ✦</div>
+          <p style="font-size:.85rem;color:var(--muted);line-height:1.7;margin-top:8px;">
+            Your journey to the right job starts here.
+          </p>
+        </div>
+        <div class="col-lg-2 col-md-3 mb-4">
+          <h6>Company</h6>
+          <ul><li><a href="#">About Us</a></li><li><a href="#">Careers</a></li><li><a href="#">Blog</a></li></ul>
+        </div>
+        <div class="col-lg-2 col-md-3 mb-4">
+          <h6>Resources</h6>
+          <ul><li><a href="#">Help Center</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li></ul>
+        </div>
+        <div class="col-lg-2 col-md-3 mb-4">
+          <h6>Connect</h6>
+          <ul><li><a href="#">Contact Us</a></li><li><a href="#">Premium</a></li></ul>
+        </div>
+        <div class="col-lg-3 col-md-3 mb-4">
+          <h6>Follow Us</h6>
+          <div class="social-icons">
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-twitter"></i></a>
+            <a href="#"><i class="bi bi-linkedin"></i></a>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr style="border-color:var(--border);margin:20px 0 16px;">
+      <div class="text-center footer-copy">
+        &copy; 2026 Job Qwick. All Rights Reserved.
+        Made with <i class="bi bi-heart-fill text-danger"></i> in India.
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="auth.js"></script>
+  <script>
+    const toggleBtn = document.getElementById("modeToggle");
+    const body = document.body;
+    function setTheme(mode, animate) {
+      if (animate) body.style.transition =
+        "background-color 0.6s cubic-bezier(.4,0,.2,1), color 0.6s cubic-bezier(.4,0,.2,1)";
+      if (mode === "dark") {
+        body.classList.add("dark-mode"); body.classList.remove("light-mode");
+        toggleBtn.innerHTML = '<i class="bi bi-sun-fill"></i>';
+        localStorage.setItem("mode", "dark");
+      } else {
+        body.classList.remove("dark-mode"); body.classList.add("light-mode");
+        toggleBtn.innerHTML = '<i class="bi bi-moon-fill"></i>';
+        localStorage.setItem("mode", "light");
+      }
+    }
+    setTheme(localStorage.getItem("mode") === "dark" ? "dark" : "light", false);
+    toggleBtn.addEventListener("click", () =>
+      setTheme(body.classList.contains("dark-mode") ? "light" : "dark", true));
+
+    const nav = document.getElementById("mainNav");
+    let lastY = 0;
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      nav.classList.toggle("hide", y > lastY && y > 80);
+      nav.classList.toggle("scrolled", y > 20);
+      lastY = y;
+    }, { passive: true });
+
+    function makeToggle(btnId, inputId) {
+      const btn = document.getElementById(btnId);
+      const input = document.getElementById(inputId);
+      if (!btn || !input) return;
+      btn.addEventListener("click", () => {
+        const isText = input.type === "text";
+        input.type = isText ? "password" : "text";
+        btn.querySelector("i").className = isText ? "bi bi-eye-slash" : "bi bi-eye";
+      });
+    }
+    makeToggle("togglePassword", "password");
+    makeToggle("toggleConfirmPassword", "confirmPassword");
+
+    const pwInput      = document.getElementById("password");
+    const strengthFill = document.getElementById("strengthFill");
+    const strengthText = document.getElementById("strengthText");
+    pwInput.addEventListener("input", () => {
+      const val = pwInput.value;
+      let score = 0;
+      if (val.length >= 8)           score++;
+      if (/[A-Z]/.test(val))         score++;
+      if (/[0-9]/.test(val))         score++;
+      if (/[^A-Za-z0-9]/.test(val)) score++;
+      const levels = [
+        { pct:"0%",   color:"#e2e8f0", label:"" },
+        { pct:"25%",  color:"#ef4444", label:"Weak" },
+        { pct:"50%",  color:"#f97316", label:"Fair" },
+        { pct:"75%",  color:"#eab308", label:"Good" },
+        { pct:"100%", color:"#22c55e", label:"Strong" },
+      ];
+      const lvl = val.length === 0 ? levels[0] : levels[score];
+      strengthFill.style.width = lvl.pct;
+      strengthFill.style.backgroundColor = lvl.color;
+      strengthText.textContent = lvl.label;
+      strengthText.style.color = lvl.color;
+    });
+
+    document.getElementById("signupForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const errBox    = document.getElementById("signupAlert");
+      const successBox = document.getElementById("signupSuccess");
+      const name     = document.getElementById("name").value.trim();
+      const email    = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const confirm  = document.getElementById("confirmPassword").value;
+      const captcha  = document.getElementById("captchaCheck").checked;
+      const terms    = document.getElementById("terms").checked;
+      errBox.classList.add("d-none");
+      function showErr(msg) { errBox.textContent = msg; errBox.classList.remove("d-none"); }
+      const mobile  = document.getElementById("mobile").value.trim();
+      if (!name || !email || !mobile || !password || !confirm) return showErr("Please fill in all fields.");
+      if (!/^[6-9]\d{9}$/.test(mobile)) return showErr("Enter a valid 10-digit mobile number starting with 6, 7, 8 or 9.");
+      if (password.length < 8)                      return showErr("Password must be at least 8 characters.");
+      if (!/[^A-Za-z0-9]/.test(password))           return showErr("Password must contain at least 1 special character.");
+      if (password !== confirm)                      return showErr("Passwords do not match.");
+      if (!captcha)                                  return showErr("Please confirm you are not a robot.");
+      if (!terms)                                    return showErr("Please agree to the Terms & Conditions.");
+      const users = JSON.parse(localStorage.getItem("jq_users") || "[]");
+      if (users.find(u => u.email === email)) return showErr("An account with this email already exists.");
+      users.push({ name, email, mobile: '+91' + mobile, password });
+      localStorage.setItem("jq_users", JSON.stringify(users));
+      successBox.classList.remove("d-none");
+      setTimeout(() => window.location.href = "{% url 'profile' %}", 1500);
+    });
+  </script>
+</body>
+</html>
