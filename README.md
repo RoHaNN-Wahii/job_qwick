@@ -3,9 +3,9 @@
 A full-stack job platform built for everyone — 
 from shop floor workers to C-suite executives.
 
-## What is Job Hub?
+## What is Job Qwick?
 
-Job Hub removes the barrier between job seekers and 
+Job Qwick removes the barrier between job seekers and 
 employers regardless of education level, background, 
 or language. Anyone can post a job, apply for one, 
 and build their profile — all in one place.
