@@ -6,247 +6,494 @@
 <title>Profile — Job Qwick</title>
 
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --blue:#2563eb;
-  --blue-dark:#1d4ed8;
-  --blue-soft:rgba(37,99,235,0.08);
-  --navy:#0f172a;
-  --text:#1e293b;
-  --muted:#64748b;
-  --bg:#f8faff;
-  --card:#ffffff;
-  --border:rgba(0,0,0,0.07);
-  --radius:16px;
-  --shadow:0 4px 24px rgba(37,99,235,0.08);
-}
+  :root {
+    --blue:      #2563eb;
+    --blue-dark: #1d4ed8;
+    --blue-soft: rgba(37,99,235,0.08);
+    --navy:      #0f172a;
+    --muted:     #64748b;
+    --bg:        #f8faff;
+    --white:     #ffffff;
+    --card-bg:   #ffffff;
+    --border:    rgba(0,0,0,0.07);
+    --transition:0.6s cubic-bezier(.4,0,.2,1);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--bg);
+    color: var(--navy);
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    transition: background-color var(--transition), color var(--transition);
+  }
+  h1,h2,h3,h4,h5,h6,.navbar-brand { font-family: 'Manrope', sans-serif; }
 
-body{
-  font-family:'DM Sans',sans-serif;
-  background:var(--bg);
-  color:var(--text);
-}
+  /* ── NAVBAR ─────────────────── */
+  .navbar {
+    position: sticky; top: 0; z-index: 1050;
+    padding: 0.9rem 0;
+    background: rgba(255,255,255,0.92) !important;
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    transition: transform 0.4s cubic-bezier(.4,0,.2,1),
+                background-color var(--transition), box-shadow 0.3s;
+  }
+  .navbar.hide     { transform: translateY(-100%); }
+  .navbar.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+  .navbar-brand {
+    font-size: 1.4rem; font-weight: 800; letter-spacing: -0.5px;
+    color: var(--navy) !important; text-decoration: none;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .brand-dot { width:8px; height:8px; background:var(--blue); border-radius:50%; display:inline-block; }
+  .nav-link {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 600; font-size: 14.5px;
+    padding: 0.45rem 0.85rem !important;
+    border-radius: 8px; color: var(--navy) !important;
+    transition: color 0.2s, background-color 0.2s;
+  }
+  .nav-link:hover { color: var(--blue) !important; background: var(--blue-soft); }
+  .nav-link.active-pg {
+    background: var(--blue) !important; color: #fff !important;
+    border-radius: 50px; padding: 0.4rem 1.1rem !important;
+  }
+  .nav-cta-login {
+    color: var(--blue) !important; border: 1.5px solid var(--blue);
+    border-radius: 50px; padding: 0.35rem 1.1rem !important;
+    font-weight: 600; font-size: 14.5px; transition: all 0.2s;
+  }
+  .nav-cta-login:hover { background: var(--blue) !important; color: #fff !important; }
+  .nav-cta-signup {
+    background: var(--blue) !important; color: #fff !important;
+    border-radius: 50px; padding: 0.4rem 1.1rem !important;
+    font-weight: 700; font-size: 14.5px; transition: all 0.2s;
+  }
+  .nav-cta-signup:hover { background: var(--blue-dark) !important; }
+  #modeToggle {
+    border: none; background: var(--blue-soft); color: var(--blue);
+    width: 38px; height: 38px; border-radius: 50%; font-size: 1rem;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  #modeToggle:hover { background: var(--blue); color: white; transform: rotate(20deg); }
 
-h1,h2,h3,h4,h5,.btn{
-  font-family:'Manrope',sans-serif;
-}
+  /* ── PROFILE HERO ─────────────────────────────────── */
+  .profile-hero { padding: 60px 20px 30px; position: relative; text-align: center; overflow: hidden; }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% -10%, rgba(37,99,235,0.14) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 90% 80%, rgba(139,92,246,0.08) 0%, transparent 60%),
+      var(--bg);
+  }
+  .blob { position:absolute; border-radius:50%; filter:blur(60px); opacity:0.3; animation: float 8s ease-in-out infinite; }
+  .blob-1 { width:400px; height:400px; background:#bfdbfe; top:-100px; left:-100px; }
+  .blob-2 { width:350px; height:350px; background:#ddd6fe; bottom:-100px; right:-100px; animation-delay:3s; }
+  @keyframes float { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-24px) scale(1.04); } }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+  .profile-content { position: relative; z-index: 2; }
 
-/* NAVBAR SAME */
-.navbar{
-  position:fixed;
-  top:0;width:100%;
-  z-index:1000;
-  background:rgba(255,255,255,0.9);
-  backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--border);
-  padding:1rem 0;
-}
+  .profile-card {
+    background: var(--card-bg); border-radius: 20px; padding: 40px;
+    box-shadow: 0 8px 32px rgba(37,99,235,0.1); border: 1px solid var(--border);
+    animation: fadeUp 0.8s ease both;
+  }
+  .profile-avatar { width:140px; height:140px; border-radius:50%; object-fit:cover; border:4px solid var(--blue-soft); margin-bottom:15px; transition: 0.2s; }
+  @media (max-width: 576px) {
+    .profile-avatar { width:105px; height:105px; }
+  }
+  .profile-name { font-size:2rem; font-weight:800; }
+  .profile-bio { color: var(--muted); margin-bottom:20px; }
+  .btn-main {
+    background: var(--blue); color:white; border:none; padding:12px 30px;
+    border-radius:100px; font-weight:700; font-family:'Manrope',sans-serif;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-main:hover { background: var(--blue-dark); transform: scale(1.03); }
 
-/* HERO BACKGROUND SAME STYLE */
-.profile-hero{
-  padding:140px 20px 60px;
-  position:relative;
-  text-align:center;
-  overflow:hidden;
-}
+  .card-box {
+    background: var(--card-bg); border-radius: 20px; padding: 25px;
+    border: 1px solid var(--border); box-shadow: 0 8px 32px rgba(37,99,235,0.1);
+  }
+  .card-box h5 { font-weight: 700; margin-bottom: 16px; }
+  .field-label { font-size:0.8rem; font-weight:600; color: var(--muted); margin-bottom:4px; display:block; }
+  .form-control {
+    border: 1.5px solid var(--border); border-radius: 10px; background: var(--bg);
+    color: var(--navy); font-family:'DM Sans',sans-serif;
+  }
+  .form-control:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,0.12); background: var(--bg); color: var(--navy); }
+  .form-control::placeholder { color: #94a3b8; }
 
-.hero-bg{
-  position:absolute;
-  inset:0;
-  z-index:0;
-  background:
-    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(37,99,235,0.18) 0%, transparent 70%),
-    radial-gradient(ellipse 50% 40% at 90% 80%, rgba(139,92,246,0.1) 0%, transparent 60%),
-    #f8faff;
-}
+  .btn-outline-jq { border:1px solid var(--blue); color:var(--blue); border-radius:100px; padding:8px 20px; background:transparent; font-weight:600; transition: all 0.2s; }
+  .btn-outline-jq:hover { background: var(--blue); color: #fff; }
+  .cv-chip { display:inline-flex; align-items:center; gap:8px; background: var(--blue-soft); color: var(--blue); padding:8px 16px; border-radius:100px; font-weight:600; font-size:0.85rem; text-decoration: none; transition: 0.2s; }
+  .cv-chip:hover { background: var(--blue); color: #fff; }
 
-.blob{
-  position:absolute;
-  border-radius:50%;
-  filter:blur(60px);
-  opacity:0.35;
-}
-.blob-1{width:400px;height:400px;background:#bfdbfe;top:-100px;left:-100px;}
-.blob-2{width:350px;height:350px;background:#ddd6fe;bottom:-100px;right:-100px;}
+  /* ── AVATAR ACTIONS ───────────────────────────────── */
+  .avatar-wrap { position: relative; display: inline-block; cursor: pointer; }
+  .avatar-wrap:hover .profile-avatar { filter: brightness(0.85); border-color: var(--blue); }
+  .avatar-menu {
+    display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(37,99,235,0.15); z-index: 10; min-width: 180px; padding: 6px; margin-top: 6px;
+  }
+  .avatar-menu.show { display: block; }
+  .avatar-menu button {
+    width: 100%; text-align: left; background: none; border: none; padding: 8px 12px;
+    border-radius: 8px; font-size: 0.85rem; font-weight: 600; color: var(--navy); font-family:'DM Sans',sans-serif;
+    display: flex; align-items: center; gap: 8px; transition: background 0.15s;
+  }
+  .avatar-menu button:hover { background: var(--blue-soft); }
+  .avatar-menu button.danger { color: #dc2626; }
+  .avatar-menu button.danger:hover { background: rgba(220,38,38,0.08); }
 
-.profile-content{
-  position:relative;
-  z-index:2;
-}
+  /* ── FOOTER ──────────────────── */
+  .site-footer { background: var(--white); border-top: 1px solid var(--border); padding: 60px 0 28px; transition: background-color var(--transition), border-color var(--transition); margin-top: auto; }
+  .footer-brand { font-family:'Manrope',sans-serif; font-size:1.2rem; font-weight:800; color:var(--navy); letter-spacing:-0.5px; margin-bottom:10px; }
+  .site-footer h6 { font-family:'Manrope',sans-serif; font-weight:700; font-size:0.85rem; color:var(--navy); margin-bottom:16px; }
+  .site-footer ul { list-style:none; padding:0; }
+  .site-footer ul li { margin-bottom:10px; }
+  .site-footer a { color:var(--muted); text-decoration:none; font-size:0.88rem; transition:color 0.2s; }
+  .site-footer a:hover { color:var(--blue); }
+  .social-icons a { font-size:1.3rem; margin-right:14px; color:var(--muted); transition:color 0.2s,transform 0.2s; display:inline-block; }
+  .social-icons a:hover { color:var(--blue); transform:translateY(-3px); }
+  .footer-copy { font-size:0.82rem; color:var(--muted); }
 
-/* PROFILE CARD */
-.profile-card{
-  background:var(--card);
-  border-radius:var(--radius);
-  padding:40px;
-  box-shadow:var(--shadow);
-  border:1px solid var(--border);
-}
-
-.profile-avatar{
-  width:120px;
-  height:120px;
-  border-radius:50%;
-  object-fit:cover;
-  border:4px solid var(--blue-soft);
-  margin-bottom:15px;
-}
-
-.profile-name{
-  font-size:2rem;
-  font-weight:800;
-}
-
-.profile-bio{
-  color:var(--muted);
-  margin-bottom:20px;
-}
-
-/* BUTTON */
-.btn-main{
-  background:var(--blue);
-  color:white;
-  border:none;
-  padding:14px 32px;
-  border-radius:100px;
-  font-weight:700;
-}
-
-/* STATS */
-.stats{
-  display:flex;
-  justify-content:center;
-  gap:50px;
-  margin-top:40px;
-}
-
-.stat-num{
-  font-size:1.6rem;
-  font-weight:800;
-}
-
-/* CARDS */
-.card-box{
-  background:var(--card);
-  border-radius:var(--radius);
-  padding:25px;
-  border:1px solid var(--border);
-  transition:0.3s;
-}
-
-.card-box:hover{
-  transform:translateY(-5px);
-  box-shadow:var(--shadow);
-}
-
-.job-item{
-  padding:12px;
-  background:var(--bg);
-  border-radius:10px;
-  margin-bottom:10px;
-}
-
-/* SETTINGS */
-.btn-outline{
-  border:1px solid var(--blue);
-  color:var(--blue);
-  border-radius:100px;
-  padding:8px 20px;
-}
-.btn-danger-outline{
-  border:1px solid red;
-  color:red;
-  border-radius:100px;
-  padding:8px 20px;
-}
+  /* ── DARK MODE ───────────────── */
+  body.dark-mode {
+    --bg:        #0b0f1a;
+    --navy:      #f1f5f9;
+    --muted:     #64748b;
+    --card-bg:   #131929;
+    --border:    rgba(255,255,255,0.07);
+    --blue-soft: rgba(37,99,235,0.15);
+    --white:     #0d111e;
+  }
+  body.dark-mode .navbar { background: rgba(11,15,26,0.92) !important; border-bottom-color: rgba(255,255,255,0.06); }
+  body.dark-mode .navbar-brand { color: #f1f5f9 !important; }
+  body.dark-mode .nav-link { color: #f1f5f9 !important; }
+  body.dark-mode .hero-bg { background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(37,99,235,0.22) 0%, transparent 70%), #0b0f1a; }
+  body.dark-mode .form-control { background:#0d111e; color:#f1f5f9; border-color: rgba(255,255,255,0.08); }
+  body.dark-mode .site-footer { background: #0d111e; border-top-color: rgba(255,255,255,0.06); }
+  body.dark-mode .footer-brand, body.dark-mode .site-footer h6 { color: #f1f5f9; }
+  body.dark-mode #modeToggle { background: rgba(37,99,235,0.2); color: #93c5fd; }
+  body.dark-mode .dropdown-menu { background: #131929; border-color: rgba(255,255,255,0.07); }
+  body.dark-mode .dropdown-item { color: #f1f5f9; }
+  body.dark-mode .dropdown-item:hover { background: rgba(255,255,255,0.06); }
 </style>
 </head>
+<body class="light-mode">
 
-<body>
+  <nav class="navbar navbar-expand-lg" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand" href="{% url 'index' %}">
+        Job Qwick <span class="brand-dot"></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center gap-1">
+          <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'comp' %}">Jobs & Companies</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'cv' %}">CV Builder</a></li>
 
-<!-- NAVBAR -->
-<nav class="navbar">
-  <div class="container d-flex justify-content-between">
-    <strong>Job Qwick ✦</strong>
+          {% if request.user.is_authenticated %}
+          <li class="nav-item dropdown ms-2">
+            <a class="nav-link dropdown-toggle active-pg d-flex align-items-center gap-1" href="#" data-bs-toggle="dropdown">
+              <i class="bi bi-person-circle fs-5"></i>
+              <span class="fw-bold">{{ request.user.first_name|default:request.user.username }}</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+              <li><a class="dropdown-item" href="{% url 'profile' %}"><i class="bi bi-person me-2"></i>My profile</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                <form method="POST" action="{% url 'logout' %}" style="margin:0;">
+                  {% csrf_token %}
+                  <button type="submit" class="dropdown-item text-danger" style="background:none;border:none;width:100%;text-align:left;padding:0.35rem 1rem;">
+                    <i class="bi bi-box-arrow-right me-2"></i>Logout
+                  </button>
+                </form>
+              </li>
+            </ul>
+          </li>
+          {% else %}
+          <li class="d-flex align-items-center gap-2 ms-2">
+            <a class="nav-link nav-cta-login" href="{% url 'login' %}">Login</a>
+            <a class="nav-link nav-cta-signup" href="{% url 'sign_up' %}">Sign Up</a>
+          </li>
+          {% endif %}
+
+          <li class="nav-item ms-2">
+            <button id="modeToggle" aria-label="Toggle theme"><i class="bi bi-moon-fill"></i></button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  {% if messages %}
+  <div class="container mt-3">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags|default:'info' }} py-2">{{ message }}</div>
+    {% endfor %}
   </div>
-</nav>
+  {% endif %}
 
-<!-- HERO PROFILE -->
-<section class="profile-hero">
+  <section class="profile-hero">
+    <div class="hero-bg"><div class="blob blob-1"></div><div class="blob blob-2"></div></div>
 
-<div class="hero-bg">
-  <div class="blob blob-1"></div>
-  <div class="blob blob-2"></div>
-</div>
+    <div class="container profile-content">
+      <div class="profile-card text-center mx-auto" style="max-width:640px;">
 
-<div class="container profile-content">
+        <div class="avatar-wrap" id="avatarWrap">
+          {% if profile.profile_pic %}
+            <img src="{{ profile.profile_pic.url }}" class="profile-avatar" id="avatarImg" alt="Profile Picture">
+          {% else %}
+            <img src="https://i.pravatar.cc/150?u={{ request.user.username }}" class="profile-avatar" id="avatarImg" alt="Default Avatar">
+          {% endif %}
+          <div class="avatar-menu" id="avatarMenu">
+            <button type="button" data-bs-toggle="modal" data-bs-target="#avatarModal"><i class="bi bi-arrows-fullscreen"></i> View Full Picture</button>
+            <button type="button" id="triggerFileInputBtn"><i class="bi bi-image"></i> Change Picture</button>
+          </div>
+        </div>
 
-<div class="profile-card text-center">
+        <div class="profile-name mb-3">{{ profile.full_name|default:request.user.first_name|default:request.user.username }}</div>
 
-<img src="https://i.pravatar.cc/150?img=12" class="profile-avatar">
+        <button class="btn-main" type="button" data-bs-toggle="collapse" data-bs-target="#editForm">
+          <i class="bi bi-pencil-square me-1"></i> Edit Profile
+        </button>
+      </div>
+    </div>
+  </section>
 
-<div class="profile-name">Rohan Sharma</div>
-<div class="profile-bio">Aspiring Software Engineer • Open to Work</div>
-
-<button class="btn-main">Edit Profile</button>
-
-<div class="stats">
-  <div>
-    <div class="stat-num">12</div>
-    <small>Applications</small>
+  <div class="modal fade" id="avatarModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="background:var(--card-bg);border-radius:16px;border:1px solid var(--border);">
+        <div class="modal-body text-center p-4">
+          <img src="{% if profile.profile_pic %}{{ profile.profile_pic.url }}{% else %}https://i.pravatar.cc/150?u={{ request.user.username }}{% endif %}" id="modalAvatarImg" style="max-width:100%;border-radius:12px;">
+        </div>
+      </div>
+    </div>
   </div>
-  <div>
-    <div class="stat-num">340</div>
-    <small>Views</small>
+
+  <section class="container mt-4">
+    <div class="row g-4">
+
+      <div class="col-lg-5">
+        <div class="card-box">
+          <h5>Profile Details</h5>
+          <p class="mb-2"><strong>Qualification:</strong> {{ profile.qualification|default:"Not added" }}</p>
+          <p class="mb-2"><strong>Job Level:</strong> {{ profile.job_level|default:"Not added" }}</p>
+          <p class="mb-2"><strong>Ideal Role:</strong> {{ profile.ideal_role|default:"Not added" }}</p>
+          <p class="mb-0"><strong>Expertise:</strong> {{ profile.skills|default:"Not added" }}</p>
+        </div>
+
+        <div class="card-box mt-4">
+          <h5>Professional & Contact</h5>
+          <p class="mb-2"><i class="bi bi-briefcase me-2" style="color:var(--blue);"></i><strong>Job Title:</strong> {{ profile.job_title|default:"Not added" }}</p>
+          <p class="mb-2"><i class="bi bi-envelope me-2" style="color:var(--blue);"></i><strong>Email:</strong> {{ request.user.email }}</p>
+          <p class="mb-0"><i class="bi bi-phone me-2" style="color:var(--blue);"></i><strong>Mobile:</strong> Not added</p>
+        </div>
+
+        <div class="card-box mt-4">
+          <h5>CV Status</h5>
+          {% if profile.cv_file %}
+            <a href="{{ profile.cv_file.url }}" target="_blank" class="cv-chip">
+              <i class="bi bi-file-earmark-text"></i> View Current CV
+            </a>
+          {% else %}
+            <p class="text-muted mb-0" style="font-size:0.88rem;">No CV currently uploaded.</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="collapse show" id="editForm">
+          <div class="card-box">
+            <h5>Edit Profile</h5>
+            <form method="POST" enctype="multipart/form-data">
+              {% csrf_token %}
+              
+              <input type="file" name="profile_pic" id="hiddenProfilePicInput" class="d-none" accept="image/*">
+              <input type="file" name="cv_file" id="hiddenCvInput" class="d-none" accept=".pdf,.doc,.docx">
+
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="field-label">Full Name</label>
+                  <input type="text" name="full_name" class="form-control" placeholder="e.g. Rohan Wahi" value="{{ profile.full_name|default:request.user.first_name|default:request.user.username }}">
+                </div>
+                <div class="col-md-6">
+                  <label class="field-label">Job Title</label>
+                  <input type="text" name="job_title" class="form-control" placeholder="e.g. Full Stack Developer" value="{{ profile.job_title|default:'' }}">
+                </div>
+                <div class="col-md-6">
+                  <label class="field-label">Qualification</label>
+                  <input type="text" name="qualification" class="form-control" placeholder="e.g. B.Tech in Computer Science" value="{{ profile.qualification|default:'' }}">
+                </div>
+                <div class="col-md-6">
+                  <label class="field-label">Job Level</label>
+                  <input type="text" name="job_level" class="form-control" placeholder="e.g. Fresher, Junior, Mid-Level, Senior" value="{{ profile.job_level|default:'' }}">
+                </div>
+                <div class="col-md-6">
+                  <label class="field-label">Ideal Role</label>
+                  <input type="text" name="ideal_role" class="form-control" placeholder="e.g. Backend Developer" value="{{ profile.ideal_role|default:'' }}">
+                </div>
+                <div class="col-md-6">
+                  <label class="field-label">Expertise</label>
+                  <input type="text" name="skills" class="form-control" placeholder="e.g. Python, Django, React" value="{{ profile.skills|default:'' }}">
+                </div>
+                
+                <div class="col-md-12 mt-4">
+                  <label class="field-label">CV Document</label>
+                  <div class="d-flex align-items-center gap-3 p-3 rounded" style="background: var(--bg); border: 1.5px dashed var(--border);">
+                    {% if profile.cv_file %}
+                      <div class="flex-grow-1 text-truncate">
+                        <i class="bi bi-file-earmark-pdf text-danger me-2"></i>
+                        <span id="cvFilenameDisplay" class="fw-semibold" style="font-size:0.9rem;">Document Uploaded</span>
+                      </div>
+                      <a href="{{ profile.cv_file.url }}" target="_blank" class="btn btn-sm btn-outline-jq">View</a>
+                      <button type="button" class="btn btn-sm btn-outline-jq" onclick="document.getElementById('hiddenCvInput').click()">Replace</button>
+                    {% else %}
+                      <div class="flex-grow-1 text-truncate text-muted">
+                        <i class="bi bi-cloud-arrow-up me-2"></i>
+                        <span id="cvFilenameDisplay" style="font-size:0.9rem;">No CV selected</span>
+                      </div>
+                      <button type="button" class="btn btn-sm btn-outline-jq" onclick="document.getElementById('hiddenCvInput').click()">Upload CV</button>
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+              <button type="submit" class="btn-main mt-4 w-100"><i class="bi bi-check2 me-1"></i>Save Changes</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container d-flex justify-content-end mb-5">
+    <form method="POST" action="{% url 'logout' %}" style="margin:0;">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-sm" style="color: #dc2626; background: rgba(220,38,38,0.08); border-radius: 50px; padding: 6px 18px; font-weight: 600; border: none; font-family: 'DM Sans', sans-serif;">
+        <i class="bi bi-box-arrow-right me-1"></i> Sign Out
+      </button>
+    </form>
   </div>
-  <div>
-    <div class="stat-num">8</div>
-    <small>Saved</small>
-  </div>
-</div>
 
-</div>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-3 mb-4">
+          <div class="footer-brand">Job Qwick ✦</div>
+          <p style="font-size:.85rem;color:var(--muted);line-height:1.7;margin-top:8px;">Your journey to the right job starts here.</p>
+        </div>
+        <div class="col-lg-2 col-md-3 mb-4">
+          <h6>Company</h6>
+          <ul><li><a href="#">About Us</a></li><li><a href="#">Careers</a></li><li><a href="#">Blog</a></li></ul>
+        </div>
+        <div class="col-lg-2 col-md-3 mb-4">
+          <h6>Resources</h6>
+          <ul><li><a href="#">Help Center</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li></ul>
+        </div>
+        <div class="col-lg-2 col-md-3 mb-4">
+          <h6>Connect</h6>
+          <ul><li><a href="#">Contact Us</a></li><li><a href="#">Premium</a></li></ul>
+        </div>
+        <div class="col-lg-3 col-md-3 mb-4">
+          <h6>Follow Us</h6>
+          <div class="social-icons">
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-twitter"></i></a>
+            <a href="#"><i class="bi bi-linkedin"></i></a>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr style="border-color:var(--border);margin:20px 0 16px;">
+      <div class="text-center footer-copy">
+        &copy; 2026 Job Qwick. All Rights Reserved. Made with <i class="bi bi-heart-fill text-danger"></i> in India.
+      </div>
+    </div>
+  </footer>
 
-</div>
-</section>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // ── DARK MODE ──────────────────────────────────
+    const toggleBtn = document.getElementById("modeToggle");
+    const body = document.body;
+    function setTheme(mode, animate) {
+      if (animate) body.style.transition = "background-color 0.6s cubic-bezier(.4,0,.2,1), color 0.6s cubic-bezier(.4,0,.2,1)";
+      if (mode === "dark") {
+        body.classList.add("dark-mode"); body.classList.remove("light-mode");
+        toggleBtn.innerHTML = '<i class="bi bi-sun-fill"></i>';
+        localStorage.setItem("mode", "dark");
+      } else {
+        body.classList.remove("dark-mode"); body.classList.add("light-mode");
+        toggleBtn.innerHTML = '<i class="bi bi-moon-fill"></i>';
+        localStorage.setItem("mode", "light");
+      }
+    }
+    setTheme(localStorage.getItem("mode") === "dark" ? "dark" : "light", false);
+    toggleBtn.addEventListener("click", () => setTheme(body.classList.contains("dark-mode") ? "light" : "dark", true));
 
-<!-- DETAILS -->
-<section class="container mt-5">
+    // ── NAVBAR SCROLL HIDE ─────────────────────────
+    const nav = document.getElementById("mainNav");
+    let lastY = 0;
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      nav.classList.toggle("hide", y > lastY && y > 80);
+      nav.classList.toggle("scrolled", y > 20);
+      lastY = y;
+    }, { passive: true });
 
-<div class="row g-4">
+    // ── AVATAR MENU & PREVIEW ──────────────────────
+    const avatarMenu = document.getElementById('avatarMenu');
+    const avatarWrap = document.getElementById('avatarWrap');
+    
+    avatarWrap.addEventListener('click', (e) => {
+      if(e.target.closest('button')) return;
+      avatarMenu.classList.toggle('show');
+    });
 
-<div class="col-lg-5">
-  <div class="card-box">
-    <h5>User Details</h5>
-    <p>Email: rohan@gmail.com</p>
-    <p>Phone: 9876543210</p>
-    <p>Location: Gurgaon</p>
-  </div>
-</div>
+    document.addEventListener('click', (e) => {
+      if(!e.target.closest('#avatarWrap')) avatarMenu.classList.remove('show');
+    });
 
-<div class="col-lg-7">
-  <div class="card-box">
-    <h5>Recent Activity</h5>
+    const hiddenProfileInput = document.getElementById('hiddenProfilePicInput');
+    const avatarImg = document.getElementById('avatarImg');
+    const modalAvatarImg = document.getElementById('modalAvatarImg');
 
-    <div class="job-item">Applied → Frontend Developer (Google)</div>
-    <div class="job-item">Saved → Data Scientist (Microsoft)</div>
+    document.getElementById('triggerFileInputBtn').addEventListener('click', () => {
+        hiddenProfileInput.click();
+        avatarMenu.classList.remove('show');
+    });
 
-  </div>
-</div>
+    hiddenProfileInput.addEventListener('change', function(e) {
+      if (this.files && this.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            avatarImg.src = e.target.result;
+            modalAvatarImg.src = e.target.result;
+        }
+        reader.readAsDataURL(this.files[0]);
+      }
+    });
 
-</div>
-
-<div class="card-box mt-5 text-center">
-  <h5 class="mb-3">Settings</h5>
-
-  <button class="btn-outline me-2">Change Password</button>
-  <button class="btn-danger-outline">Logout</button>
-</div>
-
-</section>
-
+    // ── CV PREVIEW TEXT ────────────────────────────
+    document.getElementById('hiddenCvInput').addEventListener('change', function(e) {
+       if (this.files && this.files[0]) {
+           document.getElementById('cvFilenameDisplay').textContent = "Selected: " + this.files[0].name;
+           document.getElementById('cvFilenameDisplay').classList.replace('text-muted', 'text-primary');
+       }
+    });
+  </script>
 </body>
 </html>

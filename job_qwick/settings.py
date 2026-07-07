@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-twf@+*lg!^+pn&g(xt&qw2d!_1^q^a=e68n%c4*(2hp6pl&2-^
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
@@ -55,7 +55,7 @@ ROOT_URLCONF = 'job_qwick.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / 'templates'],   # ← templates folder at project root
+'DIRS': [BASE_DIR / 'TEMPLATES'],   # templates folder(s) at project root
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [

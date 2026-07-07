@@ -40,6 +40,8 @@ class Job(models.Model):
         ('contract',   'Contract'),
         ('internship', 'Internship'),
     ]
+
+    # Existing fields
     job_id        = models.CharField(max_length=50, unique=True)
     name          = models.CharField(max_length=100)
     type          = models.CharField(max_length=20, choices=JOB_TYPES, default='full_time')
@@ -48,9 +50,26 @@ class Job(models.Model):
     skills        = models.CharField(max_length=300, blank=True)
     emp_size      = models.PositiveIntegerField(null=True, blank=True)
 
+    # New aggregator fields
+    company = models.ForeignKey(
+        'Company',
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='jobs'
+    )
+    description     = models.TextField(blank=True)
+    salary_display  = models.CharField(max_length=100, blank=True)
+    source_name     = models.CharField(max_length=100, blank=True)
+    source_url      = models.URLField(blank=True)
+    apply_url       = models.URLField(blank=True)
+    external_job_id = models.CharField(max_length=100, blank=True)
+    posted_date     = models.DateField(null=True, blank=True)
+    expiry_date     = models.DateField(null=True, blank=True)
+    is_active       = models.BooleanField(default=True)
+
     def __str__(self):
         return self.name
-
 
 # ── Job Giver (Employer / Recruiter) ─────────────────────────
 class JobGiver(models.Model):

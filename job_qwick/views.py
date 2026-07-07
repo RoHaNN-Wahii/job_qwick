@@ -79,7 +79,7 @@ def sign_up(request):
         # Auto login after signup
         auth_login(request, user)
         messages.success(request, "Account created! Please complete your profile.")
-        return redirect("profile")   # ← goes to profile after signup
+        return redirect("profile")
 
     return render(request, "sign_up.html")
 
@@ -101,7 +101,7 @@ def login(request):
 
         if user is not None:
             auth_login(request, user)
-            return redirect("home")   # ← always goes to home after login
+            return redirect("home")
         else:
             messages.error(request, "Invalid email or password.")
             return render(request, "login.html")
@@ -121,7 +121,12 @@ def profile_view(request):
     user_profile, created = profile.objects.get_or_create(user=request.user)
 
     if request.method == "POST":
-        user_profile.full_name     = request.POST.get("full_name", "").strip()
+        user_profile.full_name = request.POST.get("full_name", "").strip()
+
+        # Keep navbar name synced with profile full name
+        request.user.first_name = user_profile.full_name
+        request.user.save(update_fields=["first_name"])
+
         user_profile.job_title     = request.POST.get("job_title", "").strip()
         user_profile.qualification = request.POST.get("qualification", "").strip()
         user_profile.job_level     = request.POST.get("job_level", "").strip()
@@ -130,11 +135,12 @@ def profile_view(request):
 
         if "profile_pic" in request.FILES:
             user_profile.profile_pic = request.FILES["profile_pic"]
+
         if "cv_file" in request.FILES:
             user_profile.cv_file = request.FILES["cv_file"]
 
         user_profile.save()
         messages.success(request, "Profile updated!")
-        return redirect("home")   # ← goes to home after saving profile
+        return redirect("profile")
 
     return render(request, "profile.html", {"profile": user_profile})
